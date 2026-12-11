@@ -2,7 +2,7 @@
 
 [![Packagist](https://img.shields.io/packagist/v/hsrcpay/hsrcpay-php?include_prereleases)](https://packagist.org/packages/hsrcpay/hsrcpay-php)
 [![CI](https://github.com/hsrcpay/php-sdk/actions/workflows/ci.yaml/badge.svg)](https://github.com/hsrcpay/php-sdk/actions/workflows/ci.yaml)
-[![License](https://img.shields.io/badge/license-HSRCPAY%20API%20Client-blue)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 The official PHP SDK for [HSRCPay](https://hsrcpay.com): payments, customers, products and prices, hosted checkout,
 payment links, subscriptions, invoices, entitlements and usage metering, webhooks and account settings, with typed
@@ -224,4 +224,4 @@ Bugs and feature requests: [GitHub issues](https://github.com/hsrcpay/php-sdk/is
 
 ## License
 
-[HSRCPAY API Client License v1.0](./LICENSE).
+[MIT](./LICENSE).
