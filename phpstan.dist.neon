@@ -12,3 +12,9 @@ parameters:
         - tests
     tmpDir: .phpstan-cache
     treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # HsrcpayClient::wire() initializes the readonly resources once, from the constructor or from
+        # withAccessToken() on an instance built without the constructor. PHP allows this inside the class scope.
+        -
+            identifier: property.readOnlyAssignNotInConstructor
+            path: src/HsrcpayClient.php
