@@ -60,6 +60,8 @@ use Hsrcpay\HsrcpayObject;
  * available, each once.
  * @property-read CheckoutSessionPayment|null $payment Hosted checkout reads only: the current payment of the
  * session; null before `prepare`.
+ * @property-read string|null $checkout_url `create` only: the hosted checkout page to send the payer to. Null when the
+ * account has no active publishable key.
  */
 final class CheckoutSession extends HsrcpayObject
 {
@@ -108,6 +110,7 @@ final class CheckoutSession extends HsrcpayObject
         'payment_method_types' => '?list<string>',
         'payment_methods' => '?list<AvailableMethod>',
         'payment' => '?CheckoutSessionPayment',
+        'checkout_url' => '?string',
     ];
 
     protected const REQUIRED = ['id', 'account_id', 'status', 'currency', 'token', 'amount_mode', 'collect_address', 'collect_name', 'collect_phone', 'after_completion_type', 'created_at', 'updated_at'];

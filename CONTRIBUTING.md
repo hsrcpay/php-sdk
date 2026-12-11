@@ -55,7 +55,7 @@ composer fix     # apply php-cs-fixer
 
 ## Licensing
 
-This repository is under the [HSRCPAY API Client License](LICENSE). By submitting a contribution you confirm that you
+This repository is under the [MIT License](LICENSE). By submitting a contribution you confirm that you
 have the right to submit it and that it is provided under the same license.
 
 ## Security

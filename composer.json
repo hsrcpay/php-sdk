@@ -10,7 +10,7 @@
         "api"
     ],
     "homepage": "https://hsrcpay.com",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Phine Up LLC",
