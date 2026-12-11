@@ -49,7 +49,8 @@ provider's own page collects (`['type' => 'card', 'hosted' => true]`) or a saved
 | `HsrcpayClient` | secret key, `sk_live_...` or `sk_test_...` | server side only |
 | `HsrcpayPublicClient` | publishable key, `pk_live_...` or `pk_test_...` | hosted checkout calls: `checkoutSessions->retrieveByToken`, `updateAmount`, `prepare`; `payments->retrieve`, `confirm`, `methods`, `timeline` |
 
-Each client refuses the other kind of key when it is built.
+Each client refuses the other kind of key when it is built. Plugins connected through OAuth use
+`HsrcpayClient::withAccessToken($accessToken)` instead of a key (see [Plugins: OAuth](#plugins-oauth)).
 
 ## Resources
 
@@ -174,6 +175,36 @@ The SDK is built to run inside WooCommerce, WHMCS, OpenCart, PrestaShop and Mage
 - Bring your own HTTP stack: pass the platform's PSR-18 client (for example Magento's or Symfony's) as `httpClient`.
 - Plugins distributed as a ZIP (WordPress.org, PrestaShop Addons) should prefix vendor namespaces with a tool such as
   PHP-Scoper or Strauss to avoid clashes with other plugins that ship another Guzzle.
+
+## Plugins: OAuth
+
+A plugin connects to merchant accounts with OAuth 2.0 authorization code + PKCE (S256) under its fixed public client
+id, never with a pasted secret key:
+
+```php
+use Hsrcpay\HsrcpayClient;
+use Hsrcpay\OAuth\OAuth;
+use Hsrcpay\OAuth\Pkce;
+
+$oauth = new OAuth('hsrcpay_wordpress');
+$pkce = Pkce::generate();               // store $pkce->verifier and $state server-side
+header('Location: '.$oauth->authorizeUrl($redirectUri, $pkce->challenge, $state));
+
+// On the redirect, after checking state:
+$token = $oauth->exchangeCode($_GET['code'], $verifier, $redirectUri);
+$accountId = $token->accounts[0]->account_id;
+
+$client = HsrcpayClient::withAccessToken($token->access_token);
+$client->payments->list(['account_id' => $accountId]);
+```
+
+- Access tokens live `expires_in` seconds (15 minutes). `$oauth->refresh($refreshToken)` returns new tokens and
+  invalidates the old refresh token: store the new one first, and never refresh the same token from two processes at
+  once, because a reused refresh token revokes the installation. Token calls are never retried.
+- `$oauth->revoke($refreshToken)` disconnects the site. `Pkce`, `InstallationToken` and `OAuth` hide secrets from
+  `var_dump`.
+- With an access token, pass `account_id` wherever a call takes it; calls on an object id (`capture`, `cancel`, ...)
+  find the account from the object.
 
 ## Development
 

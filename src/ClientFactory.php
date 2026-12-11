@@ -43,6 +43,36 @@ final class ClientFactory
             }
         }
 
-        return new HttpClient($key, $options, \sprintf('hsrcpay-php/%s PHP/%s', Version::SDK_VERSION, \PHP_VERSION));
+        return new HttpClient($key, $options, self::userAgent());
+    }
+
+    /**
+     * The HTTP client of an installation access token (`HsrcpayClient::withAccessToken`). API keys are refused, so a
+     * key never travels where a short-lived token is expected.
+     *
+     * @throws \InvalidArgumentException on a missing token or an API key
+     */
+    public static function accessTokenHttp(string $accessToken, ClientOptions $options): HttpClient
+    {
+        $token = trim($accessToken);
+        if ('' === $token) {
+            throw new \InvalidArgumentException('accessToken is required');
+        }
+        if (null !== KeyKind::detect($token)) {
+            throw new \InvalidArgumentException('accessToken must be an installation access token, not an API key: use new HsrcpayClient($apiKey)');
+        }
+
+        return new HttpClient($token, $options, self::userAgent());
+    }
+
+    /** The HTTP client of the OAuth token endpoints: no credential, the client proves itself with PKCE. */
+    public static function oauthHttp(ClientOptions $options): HttpClient
+    {
+        return new HttpClient('', $options, self::userAgent());
+    }
+
+    private static function userAgent(): string
+    {
+        return \sprintf('hsrcpay-php/%s PHP/%s', Version::SDK_VERSION, \PHP_VERSION);
     }
 }

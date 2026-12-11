@@ -121,9 +121,12 @@ final class HttpClient
     private function buildRequest(Request $request, string $url): RequestInterface
     {
         $psr = $this->requestFactory->createRequest($request->method, $url)
-            ->withHeader('Authorization', 'Bearer '.$this->apiKey)
             ->withHeader('Accept', 'application/json')
             ->withHeader('User-Agent', $this->userAgent);
+        // The OAuth token endpoints authenticate the client by PKCE, so they are sent without a credential.
+        if ('' !== $this->apiKey) {
+            $psr = $psr->withHeader('Authorization', 'Bearer '.$this->apiKey);
+        }
         if (null !== $request->options->idempotencyKey) {
             $psr = $psr->withHeader('Idempotency-Key', $request->options->idempotencyKey);
         }
