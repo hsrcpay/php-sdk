@@ -36,9 +36,8 @@ composer fix     # apply php-cs-fixer
 - release-please keeps one release pull request up to date (version in `src/Version.php`, `CHANGELOG.md`). Merging it
   creates the `vX.Y.Z` tag and the GitHub release. Packagist picks the tag up through its GitHub hook: there is no
   publish job and no registry token.
-- The 1.0 line starts as release candidates (`1.0.0-rc.1`, `1.0.0-rc.2`, ...): `release-please-config.json` uses the
-  `prerelease` versioning with type `rc`. To ship the stable `1.0.0`, set `"prerelease": false` in that file (or
-  merge a commit with a `Release-As: 1.0.0` footer) and merge the release pull request that follows.
+- Versions follow semver from conventional commits: `fix:` bumps the patch, `feat:` the minor, a breaking change
+  the major. A `Release-As: X.Y.Z` commit footer forces a version.
 
 ### One-time Packagist setup (maintainers)
 

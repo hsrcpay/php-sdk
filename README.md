@@ -14,8 +14,6 @@ models, client-side validation and safe automatic retries.
 composer require hsrcpay/hsrcpay-php
 ```
 
-While the 1.0 line is a release candidate, ask for it explicitly: `composer require hsrcpay/hsrcpay-php:^1.0@rc`.
-
 Requires PHP 8.1 or newer with `ext-json`. The only runtime dependencies are Guzzle 7 (the default HTTP client) and
 the PSR HTTP interfaces.
 
