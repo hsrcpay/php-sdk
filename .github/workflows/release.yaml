@@ -1,0 +1,27 @@
+name: Release
+
+# main stays CI only. release-please keeps one "release PR" up to date from the conventional commits
+# (version bump in src/Version.php + CHANGELOG.md). Merging that PR creates the vX.Y.Z tag and the GitHub release.
+# Packagist reads the new tag through its GitHub hook, so there is no publish job and no registry token.
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

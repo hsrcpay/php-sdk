@@ -1,0 +1,20 @@
+# Composer
+/vendor/
+/composer.lock
+/composer.local.json
+/composer.local.lock
+
+# Tool caches
+/.phpstan-cache/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/coverage/
+
+# IDEs and OS
+/.idea/
+/.vscode/
+.DS_Store
+
+# Environment
+.env
+.env.*

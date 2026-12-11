@@ -1,0 +1,2753 @@
+{
+ "attempt": {
+  "charge_id": "ch_1",
+  "attempt_no": 1,
+  "attempt_reason": "INITIAL",
+  "customer_action": "none",
+  "three_ds_status": null,
+  "decline_class": null,
+  "decline_code": null,
+  "provider_decline_code": null,
+  "retryable": false
+ },
+ "card": {
+  "name": "Ada Lovelace",
+  "pan": "4111111111111111",
+  "month": "12",
+  "year": "2030",
+  "cvv": "123"
+ },
+ "charge": {
+  "object": "charge",
+  "id": "ch_1",
+  "payment_id": "pay_1",
+  "payment_method_id": "pm_1",
+  "customer_id": null,
+  "account_id": "acc_1",
+  "product_id": null,
+  "price_id": null,
+  "status": "CAPTURED",
+  "amount": 2500,
+  "authorized_amount": 2500,
+  "captured_amount": 2500,
+  "refunded_amount": 0,
+  "currency": "TRY",
+  "installments": 1,
+  "security": null,
+  "transaction": null,
+  "exchanges": [],
+  "details": {},
+  "performance": {
+   "duration": 412
+  },
+  "metadata": {},
+  "routing_plan_id": "rp_1",
+  "routing_origin": "AUTOPILOT",
+  "attempt_no": 1,
+  "previous_charge_id": null,
+  "attempt_reason": "INITIAL",
+  "decline_class": null,
+  "provider_identifier": "iyzico",
+  "payment_provider_config_id": "ppc_1",
+  "method_key": "card:visa",
+  "operation": "sale",
+  "capture_mode": "native",
+  "customer_action": "none",
+  "definition_hash": "def_1",
+  "execution": {
+   "configId": "ppc_1",
+   "methodKey": "card:visa"
+  },
+  "quote": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "completed_at": "2026-01-01T00:00:01.000Z",
+  "superseded_at": null,
+  "attempt": {
+   "charge_id": "ch_1",
+   "attempt_no": 1,
+   "attempt_reason": "INITIAL",
+   "customer_action": "none",
+   "three_ds_status": null,
+   "decline_class": null,
+   "decline_code": null,
+   "provider_decline_code": null,
+   "retryable": false
+  }
+ },
+ "confirmData": {
+  "payment": {
+   "object": "payment",
+   "id": "pay_1",
+   "account_id": "acc_1",
+   "customer_id": null,
+   "product_id": null,
+   "price_id": null,
+   "amount": 2500,
+   "currency": "TRY",
+   "status": "SUCCEEDED",
+   "metadata": {},
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "checkout_session_id": null,
+   "installments": null,
+   "preferences": {
+    "capture": "automatic",
+    "card": {
+     "authentication": "automatic"
+    }
+   },
+   "next_action": null,
+   "routing_origin": "AUTOPILOT",
+   "charges": [
+    {
+     "object": "charge",
+     "id": "ch_1",
+     "payment_id": "pay_1",
+     "payment_method_id": "pm_1",
+     "customer_id": null,
+     "account_id": "acc_1",
+     "product_id": null,
+     "price_id": null,
+     "status": "CAPTURED",
+     "amount": 2500,
+     "authorized_amount": 2500,
+     "captured_amount": 2500,
+     "refunded_amount": 0,
+     "currency": "TRY",
+     "installments": 1,
+     "security": null,
+     "transaction": null,
+     "exchanges": [],
+     "details": {},
+     "performance": {
+      "duration": 412
+     },
+     "metadata": {},
+     "routing_plan_id": "rp_1",
+     "routing_origin": "AUTOPILOT",
+     "attempt_no": 1,
+     "previous_charge_id": null,
+     "attempt_reason": "INITIAL",
+     "decline_class": null,
+     "provider_identifier": "iyzico",
+     "payment_provider_config_id": "ppc_1",
+     "method_key": "card:visa",
+     "operation": "sale",
+     "capture_mode": "native",
+     "customer_action": "none",
+     "definition_hash": "def_1",
+     "execution": {
+      "configId": "ppc_1",
+      "methodKey": "card:visa"
+     },
+     "quote": null,
+     "created_at": "2026-01-01T00:00:00.000Z",
+     "updated_at": "2026-01-01T00:00:00.000Z",
+     "completed_at": "2026-01-01T00:00:01.000Z",
+     "superseded_at": null,
+     "attempt": {
+      "charge_id": "ch_1",
+      "attempt_no": 1,
+      "attempt_reason": "INITIAL",
+      "customer_action": "none",
+      "three_ds_status": null,
+      "decline_class": null,
+      "decline_code": null,
+      "provider_decline_code": null,
+      "retryable": false
+     }
+    }
+   ],
+   "latest_attempt": {
+    "charge_id": "ch_1",
+    "attempt_no": 1,
+    "attempt_reason": "INITIAL",
+    "customer_action": "none",
+    "three_ds_status": null,
+    "decline_class": null,
+    "decline_code": null,
+    "provider_decline_code": null,
+    "retryable": false
+   }
+  },
+  "confirmResult": {
+   "ok": true,
+   "results": [
+    {
+     "provider": "iyzico"
+    }
+   ],
+   "latest_attempt": {
+    "charge_id": "ch_1",
+    "attempt_no": 1,
+    "attempt_reason": "INITIAL",
+    "customer_action": "none",
+    "three_ds_status": null,
+    "decline_class": null,
+    "decline_code": null,
+    "provider_decline_code": null,
+    "retryable": false
+   }
+  }
+ },
+ "payment": {
+  "object": "payment",
+  "id": "pay_1",
+  "account_id": "acc_1",
+  "customer_id": null,
+  "product_id": null,
+  "price_id": null,
+  "amount": 2500,
+  "currency": "TRY",
+  "status": "CREATED",
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "checkout_session_id": null,
+  "installments": null,
+  "preferences": {
+   "capture": "automatic",
+   "card": {
+    "authentication": "automatic"
+   }
+  },
+  "next_action": null,
+  "routing_origin": null
+ },
+ "preferences": {
+  "capture": "automatic",
+  "card": {
+   "authentication": "automatic"
+  }
+ },
+ "refund": {
+  "object": "refund",
+  "id": "ref_1",
+  "charge_id": "ch_1",
+  "status": "COMPLETED",
+  "reason": "DEFAULT",
+  "reason_other": null,
+  "metadata": null,
+  "amount": 2500,
+  "currency": "TRY",
+  "destination": null,
+  "asset_amount": null,
+  "rate": null,
+  "provider_quote_id": null,
+  "overpay_return": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "timelineEntry": {
+  "id": "evt_1",
+  "type": "fallback.non_secure_started",
+  "reason_code": null,
+  "severity": "info",
+  "actor": "system",
+  "params": {},
+  "occurred_at": "2026-01-01T00:00:00.000Z",
+  "refs": {
+   "charge_id": "ch_1",
+   "attempt_no": 1,
+   "routing_plan_id": null,
+   "ingest_event_id": null,
+   "provider_identifier": "iyzico"
+  },
+  "default_text": {
+   "title": "Retried without 3D Secure",
+   "description": "The first attempt was declined."
+  }
+ },
+ "address": {
+  "id": "addr_1",
+  "customer_id": "cus_1",
+  "type": "BILLING",
+  "is_default": true,
+  "label": null,
+  "country": "TR",
+  "city": "Istanbul",
+  "state": null,
+  "line1": "Main St 1",
+  "line2": null,
+  "zip": "34000",
+  "deleted": false,
+  "deleted_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "checkoutSession": {
+  "object": "checkout_session",
+  "id": "cs_1",
+  "account_id": "acc_1",
+  "status": "PENDING",
+  "currency": "TRY",
+  "token": "tok_abc",
+  "amount_mode": "FIXED",
+  "fixed_amount": 2500,
+  "final_amount": 2500,
+  "collect_address": "NONE",
+  "collect_name": false,
+  "collect_phone": false,
+  "after_completion_type": "HOSTED_PAGE",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "metadata": {}
+ },
+ "customer": {
+  "id": "cus_1",
+  "account_id": "acc_1",
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "phone": null,
+  "country": "TR",
+  "external_reference": null,
+  "alternate_emails": [],
+  "is_guest": false,
+  "metadata": {},
+  "deleted": false,
+  "addresses": [
+   {
+    "id": "addr_1",
+    "customer_id": "cus_1",
+    "type": "BILLING",
+    "is_default": true,
+    "label": null,
+    "country": "TR",
+    "city": "Istanbul",
+    "state": null,
+    "line1": "Main St 1",
+    "line2": null,
+    "zip": "34000",
+    "deleted": false,
+    "deleted_at": null,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "price": {
+  "object": "price",
+  "id": "price_1",
+  "product_id": "prod_1",
+  "lookup_key": "pro-monthly",
+  "name": "Pro monthly",
+  "description": null,
+  "status": "active",
+  "active": true,
+  "type": "recurring",
+  "interval": "month",
+  "interval_count": 1,
+  "recurring": {
+   "interval": "month",
+   "interval_count": 1,
+   "usage_type": "licensed",
+   "trial_period_days": null
+  },
+  "amount": 2900,
+  "currency": "USD",
+  "tax_behavior": "unspecified",
+  "billing_scheme": "per_unit",
+  "usage_type": "licensed",
+  "meter_id": null,
+  "tiers_mode": null,
+  "tiers": null,
+  "custom_unit_amount": null,
+  "transform_quantity": null,
+  "trial_period_days": null,
+  "metadata": {},
+  "archived_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "product": {
+  "object": "product",
+  "id": "prod_1",
+  "account_id": "acc_1",
+  "lookup_key": "pro",
+  "name": "Pro plan",
+  "description": null,
+  "status": "active",
+  "active": true,
+  "type": "service",
+  "category": null,
+  "images": [],
+  "marketing_features": [],
+  "package_dimensions": null,
+  "shippable": null,
+  "statement_descriptor": null,
+  "tax_code": null,
+  "unit_label": null,
+  "entitlement_priority": 0,
+  "url": null,
+  "default_price_id": "price_1",
+  "default_price": {
+   "object": "price",
+   "id": "price_1",
+   "product_id": "prod_1",
+   "lookup_key": "pro-monthly",
+   "name": "Pro monthly",
+   "description": null,
+   "status": "active",
+   "active": true,
+   "type": "recurring",
+   "interval": "month",
+   "interval_count": 1,
+   "recurring": {
+    "interval": "month",
+    "interval_count": 1,
+    "usage_type": "licensed",
+    "trial_period_days": null
+   },
+   "amount": 2900,
+   "currency": "USD",
+   "tax_behavior": "unspecified",
+   "billing_scheme": "per_unit",
+   "usage_type": "licensed",
+   "meter_id": null,
+   "tiers_mode": null,
+   "tiers": null,
+   "custom_unit_amount": null,
+   "transform_quantity": null,
+   "trial_period_days": null,
+   "metadata": {},
+   "archived_at": null,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "metadata": {},
+  "prices": [
+   {
+    "object": "price",
+    "id": "price_1",
+    "product_id": "prod_1",
+    "lookup_key": "pro-monthly",
+    "name": "Pro monthly",
+    "description": null,
+    "status": "active",
+    "active": true,
+    "type": "recurring",
+    "interval": "month",
+    "interval_count": 1,
+    "recurring": {
+     "interval": "month",
+     "interval_count": 1,
+     "usage_type": "licensed",
+     "trial_period_days": null
+    },
+    "amount": 2900,
+    "currency": "USD",
+    "tax_behavior": "unspecified",
+    "billing_scheme": "per_unit",
+    "usage_type": "licensed",
+    "meter_id": null,
+    "tiers_mode": null,
+    "tiers": null,
+    "custom_unit_amount": null,
+    "transform_quantity": null,
+    "trial_period_days": null,
+    "metadata": {},
+    "archived_at": null,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "archived_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "productUsage": {
+  "object": "product_usage",
+  "product_id": "prod_1",
+  "prices": 1,
+  "payments": 0,
+  "charges": 0,
+  "checkout_session_line_items": 0,
+  "payment_link_line_items": 0,
+  "invoice_line_items": 0,
+  "deletable": false
+ },
+ "attemptDetails": {
+  "authorizations": [
+   {
+    "object": "charge_authorization",
+    "id": "auth_1",
+    "payment_id": "pay_1",
+    "charge_id": "ch_1",
+    "status": "AUTHORIZED",
+    "amount": 2500,
+    "currency": "TRY",
+    "error": null,
+    "auth_code": "123456",
+    "rrn": "000111",
+    "stan": "222",
+    "host_response_code": "00",
+    "response_code": "00",
+    "response_message": "Approved",
+    "provider_reference": "ref_1",
+    "eci": "05",
+    "cavv": null,
+    "xid": null,
+    "md_status": "1",
+    "transaction_id": null,
+    "ds_trans_id": null,
+    "acs_trans_id": null,
+    "three_ds_version": "2.2.0",
+    "trans_status": "Y",
+    "authentication_value": null,
+    "liability_shift": true,
+    "enrolled": "Y",
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "captures": [
+   {
+    "object": "charge_capture",
+    "id": "cap_1",
+    "payment_id": "pay_1",
+    "charge_id": "ch_1",
+    "amount": 2500,
+    "currency": "TRY",
+    "status": "COMPLETED",
+    "authorization_id": "auth_1",
+    "auth_code": "123456",
+    "rrn": "000111",
+    "stan": "222",
+    "host_response_code": "00",
+    "response_code": "00",
+    "response_message": "Approved",
+    "provider_reference": "ref_1",
+    "eci": "05",
+    "cavv": null,
+    "xid": null,
+    "md_status": "1",
+    "transaction_id": null,
+    "ds_trans_id": null,
+    "acs_trans_id": null,
+    "three_ds_version": "2.2.0",
+    "trans_status": "Y",
+    "authentication_value": null,
+    "liability_shift": true,
+    "enrolled": null,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "three_ds_challenges": [
+   {
+    "object": "charge_three_ds_challenge",
+    "id": "tds_1",
+    "payment_id": "pay_1",
+    "charge_id": "ch_1",
+    "status": "AUTHENTICATED",
+    "error_code": null,
+    "error_message": null,
+    "hsrcpay_comment": null,
+    "provider_reference": "ref_1",
+    "eci": "05",
+    "cavv": null,
+    "xid": null,
+    "md_status": "1",
+    "transaction_id": null,
+    "ds_trans_id": null,
+    "acs_trans_id": null,
+    "three_ds_version": "2.2.0",
+    "trans_status": "Y",
+    "authentication_value": null,
+    "liability_shift": true,
+    "enrolled": "Y",
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "availableMethods": {
+  "methods": [
+   {
+    "method_key": "card:visa",
+    "kind": "card",
+    "label": "Visa",
+    "customer_actions": [
+     "three_ds",
+     "none"
+    ],
+    "customer_countries": null
+   },
+   {
+    "method_key": "wallet:cash_app_pay",
+    "kind": "wallet",
+    "label": "Cash App Pay",
+    "customer_actions": [
+     "redirect",
+     "qr"
+    ],
+    "customer_countries": [
+     "US"
+    ]
+   }
+  ]
+ },
+ "cryptoCharge": {
+  "object": "charge",
+  "id": "ch_1",
+  "payment_id": "pay_1",
+  "payment_method_id": "pm_1",
+  "customer_id": null,
+  "account_id": "acc_1",
+  "product_id": null,
+  "price_id": null,
+  "status": "UNDERPAID",
+  "amount": 2500,
+  "authorized_amount": 2500,
+  "captured_amount": 2500,
+  "refunded_amount": 0,
+  "currency": "TRY",
+  "installments": 1,
+  "security": null,
+  "transaction": null,
+  "exchanges": [],
+  "details": {},
+  "performance": {
+   "duration": 412
+  },
+  "metadata": {},
+  "routing_plan_id": "rp_1",
+  "routing_origin": "AUTOPILOT",
+  "attempt_no": 1,
+  "previous_charge_id": null,
+  "attempt_reason": "INITIAL",
+  "decline_class": null,
+  "provider_identifier": "iyzico",
+  "payment_provider_config_id": "ppc_1",
+  "method_key": "crypto:usdc@solana",
+  "operation": "sale",
+  "capture_mode": "none",
+  "customer_action": "push_transfer",
+  "definition_hash": "def_1",
+  "execution": {
+   "configId": "ppc_1",
+   "methodKey": "card:visa"
+  },
+  "quote": {
+   "asset": "usdc",
+   "network": "solana",
+   "asset_amount": "25.000000",
+   "rate": "1.00",
+   "expires_at": "2026-01-01T00:00:00.000Z",
+   "provider_quote_id": "q_1",
+   "received_amount": "20.000000"
+  },
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "completed_at": "2026-01-01T00:00:01.000Z",
+  "superseded_at": null,
+  "attempt": {
+   "charge_id": "ch_1",
+   "attempt_no": 1,
+   "attempt_reason": "INITIAL",
+   "customer_action": "none",
+   "three_ds_status": null,
+   "decline_class": null,
+   "decline_code": null,
+   "provider_decline_code": null,
+   "retryable": false
+  }
+ },
+ "disabledRoutingPolicy": {
+  "disabled": true,
+  "policy_id": "rpol_1",
+  "version": 3
+ },
+ "executionStep": {
+  "configId": "ppc_1",
+  "providerIdentifier": "iyzico",
+  "family": "iyzico",
+  "methodKey": "card:visa",
+  "operation": "sale",
+  "captureMode": "native",
+  "customerAction": "three_ds",
+  "cardFlow": "three_ds",
+  "installments": null,
+  "estimatedCostMinor": "75",
+  "definitionHash": "def_1",
+  "timeout": 30000
+ },
+ "nextActions": {
+  "threeDsForm": {
+   "type": "three_ds_form",
+   "url": "https://api.hsrcpay.com/v1/l/abc"
+  },
+  "redirect": {
+   "type": "redirect",
+   "url": "https://api.hsrcpay.com/v1/l/def"
+  },
+  "qr": {
+   "type": "qr",
+   "data": "cashapp://pay/1",
+   "expires_at": "2026-01-01T00:00:00.000Z"
+  },
+  "pushTransfer": {
+   "type": "push_transfer",
+   "address": "So1anaAddr",
+   "asset": "usdc",
+   "network": "solana",
+   "amount": "25.000000",
+   "expires_at": "2026-01-01T00:00:00.000Z",
+   "memo": "42"
+  }
+ },
+ "routingPlan": {
+  "object": "routing_plan",
+  "id": "rp_1",
+  "account_id": "acc_1",
+  "payment_id": "pay_1",
+  "request_id": null,
+  "trace_id": null,
+  "current_index": 0,
+  "routing_origin": "POLICY",
+  "candidates": [
+   {
+    "configId": "ppc_1",
+    "providerIdentifier": "iyzico",
+    "family": "iyzico",
+    "methodKey": "card:visa",
+    "operation": "sale",
+    "captureMode": "native",
+    "customerAction": "three_ds",
+    "cardFlow": "three_ds",
+    "installments": null,
+    "estimatedCostMinor": "75",
+    "definitionHash": "def_1",
+    "timeout": 30000
+   },
+   {
+    "configId": "ppc_1",
+    "providerIdentifier": "iyzico",
+    "family": "iyzico",
+    "methodKey": "card:visa",
+    "operation": "sale",
+    "captureMode": "native",
+    "customerAction": "none",
+    "cardFlow": "non_secure",
+    "installments": null,
+    "estimatedCostMinor": "75",
+    "definitionHash": "def_1",
+    "timeout": 30000,
+    "preconditions": [
+     "after_three_ds_unavailable"
+    ]
+   }
+  ],
+  "metadata": {
+   "rejected": [
+    {
+     "configId": "ppc_2",
+     "reason": "currency_unsupported"
+    }
+   ]
+  },
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "routingPlanPayment": {
+  "object": "payment",
+  "id": "pay_1",
+  "account_id": "acc_1",
+  "customer_id": null,
+  "amount": 2500,
+  "currency": "TRY",
+  "status": "SUCCEEDED",
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "checkout_session_id": null,
+  "installments": null,
+  "routing_origin": "POLICY"
+ },
+ "routingPolicy": {
+  "object": "routing_policy",
+  "id": "rpol_1",
+  "account_id": "acc_1",
+  "version": 3,
+  "status": "active",
+  "layout": null,
+  "created_by": "usr_1",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "rules": [
+   {
+    "object": "routing_policy_rule",
+    "id": "rpr_1",
+    "priority": 1,
+    "when": {
+     "methodKinds": [
+      "card"
+     ],
+     "currencies": [
+      "TRY"
+     ],
+     "amountMinor": {
+      "min": "1000",
+      "max": "500000"
+     },
+     "cardCountries": [
+      "TR"
+     ]
+    },
+    "then": {
+     "configIds": [
+      "ppc_1",
+      "ppc_2"
+     ],
+     "strategy": "weighted",
+     "weights": {
+      "ppc_1": 70,
+      "ppc_2": 30
+     }
+    }
+   },
+   {
+    "object": "routing_policy_rule",
+    "id": "rpr_2",
+    "priority": 2,
+    "when": {},
+    "then": {
+     "configIds": [
+      "ppc_3"
+     ],
+     "strategy": "ordered"
+    }
+   }
+  ]
+ },
+ "routingPolicyRule": {
+  "object": "routing_policy_rule",
+  "id": "rpr_1",
+  "priority": 1,
+  "when": {
+   "methodKinds": [
+    "card"
+   ],
+   "currencies": [
+    "TRY"
+   ],
+   "amountMinor": {
+    "min": "1000",
+    "max": "500000"
+   },
+   "cardCountries": [
+    "TR"
+   ]
+  },
+  "then": {
+   "configIds": [
+    "ppc_1",
+    "ppc_2"
+   ],
+   "strategy": "weighted",
+   "weights": {
+    "ppc_1": 70,
+    "ppc_2": 30
+   }
+  }
+ },
+ "routingPolicyVersion": {
+  "object": "routing_policy_version",
+  "id": "rpol_1",
+  "version": 3,
+  "status": "active",
+  "created_by": "usr_1",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "rule_count": 2
+ },
+ "routingSimulation": {
+  "policy_source": "candidate",
+  "routing_origin": "policy",
+  "steps": [
+   {
+    "configId": "ppc_1",
+    "providerIdentifier": "iyzico",
+    "family": "iyzico",
+    "methodKey": "card:visa",
+    "operation": "sale",
+    "captureMode": "native",
+    "customerAction": "three_ds",
+    "cardFlow": "three_ds",
+    "installments": null,
+    "estimatedCostMinor": "75",
+    "definitionHash": "def_1",
+    "timeout": 30000
+   },
+   {
+    "configId": "ppc_2",
+    "providerIdentifier": "iyzico",
+    "family": "iyzico",
+    "methodKey": "card:visa",
+    "operation": "sale",
+    "captureMode": "native",
+    "customerAction": "three_ds",
+    "cardFlow": "three_ds",
+    "installments": null,
+    "estimatedCostMinor": null,
+    "definitionHash": "def_1",
+    "timeout": 30000
+   }
+  ],
+  "rejected": [
+   {
+    "configId": "ppc_3",
+    "reason": "currency_unsupported"
+   }
+  ],
+  "warnings": []
+ },
+ "savedRoutingPolicy": {
+  "policy": {
+   "object": "routing_policy",
+   "id": "rpol_1",
+   "account_id": "acc_1",
+   "version": 3,
+   "status": "active",
+   "layout": null,
+   "created_by": "usr_1",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "rules": [
+    {
+     "object": "routing_policy_rule",
+     "id": "rpr_1",
+     "priority": 1,
+     "when": {
+      "methodKinds": [
+       "card"
+      ],
+      "currencies": [
+       "TRY"
+      ],
+      "amountMinor": {
+       "min": "1000",
+       "max": "500000"
+      },
+      "cardCountries": [
+       "TR"
+      ]
+     },
+     "then": {
+      "configIds": [
+       "ppc_1",
+       "ppc_2"
+      ],
+      "strategy": "weighted",
+      "weights": {
+       "ppc_1": 70,
+       "ppc_2": 30
+      }
+     }
+    },
+    {
+     "object": "routing_policy_rule",
+     "id": "rpr_2",
+     "priority": 2,
+     "when": {},
+     "then": {
+      "configIds": [
+       "ppc_3"
+      ],
+      "strategy": "ordered"
+     }
+    }
+   ]
+  },
+  "warnings": [
+   {
+    "path": "rules[1].when",
+    "code": "catch_all_not_last",
+    "message": "A catch-all rule hides the rules after it"
+   }
+  ]
+ },
+ "transaction": {
+  "payment": {
+   "object": "payment",
+   "id": "pay_1",
+   "account_id": "acc_1",
+   "customer_id": null,
+   "product_id": null,
+   "price_id": null,
+   "amount": 2500,
+   "currency": "TRY",
+   "status": "SUCCEEDED",
+   "metadata": {},
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "checkout_session_id": null,
+   "installments": null,
+   "preferences": {
+    "capture": "automatic",
+    "card": {
+     "authentication": "automatic"
+    }
+   },
+   "next_action": null,
+   "routing_origin": "AUTOPILOT",
+   "charges": [
+    {
+     "object": "charge",
+     "id": "ch_1",
+     "payment_id": "pay_1",
+     "payment_method_id": "pm_1",
+     "customer_id": null,
+     "account_id": "acc_1",
+     "product_id": null,
+     "price_id": null,
+     "status": "CAPTURED",
+     "amount": 2500,
+     "authorized_amount": 2500,
+     "captured_amount": 2500,
+     "refunded_amount": 0,
+     "currency": "TRY",
+     "installments": 1,
+     "security": null,
+     "transaction": null,
+     "exchanges": [],
+     "details": {},
+     "performance": {
+      "duration": 412
+     },
+     "metadata": {},
+     "routing_plan_id": "rp_1",
+     "routing_origin": "AUTOPILOT",
+     "attempt_no": 1,
+     "previous_charge_id": null,
+     "attempt_reason": "INITIAL",
+     "decline_class": null,
+     "provider_identifier": "iyzico",
+     "payment_provider_config_id": "ppc_1",
+     "method_key": "card:visa",
+     "operation": "sale",
+     "capture_mode": "native",
+     "customer_action": "none",
+     "definition_hash": "def_1",
+     "execution": {
+      "configId": "ppc_1",
+      "methodKey": "card:visa"
+     },
+     "quote": null,
+     "created_at": "2026-01-01T00:00:00.000Z",
+     "updated_at": "2026-01-01T00:00:00.000Z",
+     "completed_at": "2026-01-01T00:00:01.000Z",
+     "superseded_at": null,
+     "attempt": {
+      "charge_id": "ch_1",
+      "attempt_no": 1,
+      "attempt_reason": "INITIAL",
+      "customer_action": "none",
+      "three_ds_status": null,
+      "decline_class": null,
+      "decline_code": null,
+      "provider_decline_code": null,
+      "retryable": false
+     }
+    }
+   ]
+  },
+  "payment_methods": [
+   {
+    "object": "payment_method",
+    "id": "pm_1",
+    "account_id": "acc_1",
+    "customer_id": null,
+    "kind": "card",
+    "method_key": "card:visa",
+    "display_brand": "visa",
+    "display_suffix": "1111",
+    "status": "ACTIVE",
+    "is_guest": true,
+    "country": "TR",
+    "details": {
+     "brand": "visa",
+     "acceptance_networks": [
+      "visa"
+     ],
+     "funding": "credit",
+     "exp_month": 12,
+     "exp_year": 2030
+    },
+    "metadata": {},
+    "deleted": false,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "payment_provider_configs": [
+   {
+    "object": "payment_provider_config",
+    "id": "ppc_1",
+    "account_id": "acc_1",
+    "name": "Iyzico TR",
+    "provider_identifier": "iyzico",
+    "status": "active",
+    "deleted": false,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "payment_providers": [
+   {
+    "object": "payment_provider",
+    "identifier": "iyzico",
+    "name": "iyzico"
+   }
+  ]
+ },
+ "transactionPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_1",
+  "account_id": "acc_1",
+  "customer_id": null,
+  "kind": "card",
+  "method_key": "card:visa",
+  "display_brand": "visa",
+  "display_suffix": "1111",
+  "status": "ACTIVE",
+  "is_guest": true,
+  "country": "TR",
+  "details": {
+   "brand": "visa",
+   "acceptance_networks": [
+    "visa"
+   ],
+   "funding": "credit",
+   "exp_month": 12,
+   "exp_year": 2030
+  },
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "allPaymentMethodKinds": [
+  {
+   "object": "payment_method",
+   "id": "pm_1",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": "TR",
+   "save_preference": {
+    "requested": true,
+    "affected": true
+   },
+   "fingerprint": "fp_1",
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "card",
+   "method_key": "card:visa",
+   "display_brand": "visa",
+   "display_suffix": "1111",
+   "details": {
+    "brand": "visa",
+    "acceptance_networks": [
+     "visa"
+    ],
+    "funding": "credit",
+    "issuer": "Test Bank",
+    "iin": 411111,
+    "exp_month": 12,
+    "exp_year": 2030,
+    "holder_name_masked": "A*** L****"
+   }
+  },
+  {
+   "object": "payment_method",
+   "id": "pm_1",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": "TR",
+   "save_preference": {
+    "requested": true,
+    "affected": true
+   },
+   "fingerprint": null,
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "card",
+   "method_key": "card:unknown",
+   "display_brand": "card",
+   "display_suffix": null,
+   "details": {
+    "brand": null,
+    "acceptance_networks": [],
+    "funding": null,
+    "issuer": null,
+    "iin": null,
+    "exp_month": null,
+    "exp_year": null,
+    "holder_name_masked": null
+   }
+  },
+  {
+   "object": "payment_method",
+   "id": "pm_wallet",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": null,
+   "save_preference": {
+    "requested": true,
+    "affected": true
+   },
+   "fingerprint": null,
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "wallet",
+   "method_key": "wallet:cash_app_pay",
+   "display_brand": "cash_app_pay",
+   "display_suffix": "ada",
+   "details": {
+    "brand": "cash_app_pay",
+    "masked_handle": "$a**a"
+   }
+  },
+  {
+   "object": "payment_method",
+   "id": "pm_crypto",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": null,
+   "save_preference": {
+    "requested": true,
+    "affected": true
+   },
+   "fingerprint": null,
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "crypto",
+   "method_key": "crypto:usdc@solana",
+   "display_brand": "usdc",
+   "display_suffix": "9xQe",
+   "details": {
+    "asset": "usdc",
+    "network": "solana",
+    "payer_address": "7dHb...9xQe",
+    "refund_address": null
+   }
+  },
+  {
+   "object": "payment_method",
+   "id": "pm_sepa",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": "TR",
+   "save_preference": {
+    "requested": true,
+    "affected": true
+   },
+   "fingerprint": null,
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "bank_debit",
+   "method_key": "bank_debit:sepa",
+   "display_brand": "sepa",
+   "display_suffix": null,
+   "details": {
+    "scheme": "sepa",
+    "bank_name": null,
+    "account_holder_masked": "A*** L****",
+    "mandate_reference": "MD-1"
+   }
+  },
+  {
+   "object": "payment_method",
+   "id": "pm_eft",
+   "account_id": "acc_1",
+   "customer_id": "cus_1",
+   "status": "ACTIVE",
+   "is_guest": false,
+   "country": "TR",
+   "fingerprint": null,
+   "second_fingerprint": null,
+   "metadata": {},
+   "deleted": false,
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z",
+   "kind": "bank_transfer",
+   "method_key": "bank_transfer:eft",
+   "display_brand": "eft",
+   "display_suffix": null,
+   "details": {
+    "rail": "eft",
+    "bank_name": "Test Bank",
+    "account_holder_masked": null
+   }
+  }
+ ],
+ "bankDebitPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_sepa",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": "TR",
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": null,
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "bank_debit",
+  "method_key": "bank_debit:sepa",
+  "display_brand": "sepa",
+  "display_suffix": null,
+  "details": {
+   "scheme": "sepa",
+   "bank_name": null,
+   "account_holder_masked": "A*** L****",
+   "mandate_reference": "MD-1"
+  }
+ },
+ "bankTransferPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_eft",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": "TR",
+  "fingerprint": null,
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "bank_transfer",
+  "method_key": "bank_transfer:eft",
+  "display_brand": "eft",
+  "display_suffix": null,
+  "details": {
+   "rail": "eft",
+   "bank_name": "Test Bank",
+   "account_holder_masked": null
+  }
+ },
+ "cardPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": "TR",
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": "fp_1",
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "card",
+  "method_key": "card:visa",
+  "display_brand": "visa",
+  "display_suffix": "1111",
+  "details": {
+   "brand": "visa",
+   "acceptance_networks": [
+    "visa"
+   ],
+   "funding": "credit",
+   "issuer": "Test Bank",
+   "iin": 411111,
+   "exp_month": 12,
+   "exp_year": 2030,
+   "holder_name_masked": "A*** L****"
+  }
+ },
+ "cryptoPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_crypto",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": null,
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": null,
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "crypto",
+  "method_key": "crypto:usdc@solana",
+  "display_brand": "usdc",
+  "display_suffix": "9xQe",
+  "details": {
+   "asset": "usdc",
+   "network": "solana",
+   "payer_address": "7dHb...9xQe",
+   "refund_address": null
+  }
+ },
+ "hostedCardPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": "TR",
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": null,
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "card",
+  "method_key": "card:unknown",
+  "display_brand": "card",
+  "display_suffix": null,
+  "details": {
+   "brand": null,
+   "acceptance_networks": [],
+   "funding": null,
+   "issuer": null,
+   "iin": null,
+   "exp_month": null,
+   "exp_year": null,
+   "holder_name_masked": null
+  }
+ },
+ "walletPaymentMethod": {
+  "object": "payment_method",
+  "id": "pm_wallet",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": null,
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": null,
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "kind": "wallet",
+  "method_key": "wallet:cash_app_pay",
+  "display_brand": "cash_app_pay",
+  "display_suffix": "ada",
+  "details": {
+   "brand": "cash_app_pay",
+   "masked_handle": "$a**a"
+  }
+ },
+ "catalogLineItem": {
+  "object": "checkout_session_line_item",
+  "id": "csli_1",
+  "checkout_session_id": "cs_1",
+  "source_type": "PRODUCT_PRICE",
+  "product_id": "prod_1",
+  "price_id": "price_1",
+  "name": "Pro plan",
+  "description": null,
+  "unit_amount": 2900,
+  "currency": "USD",
+  "quantity": 1,
+  "subtotal": 2900,
+  "display_order": 0,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "catalog": {
+   "product": {
+    "id": "prod_1",
+    "name": "Pro plan",
+    "description": "Everything in Pro",
+    "images": [
+     "https://cdn.example.com/pro.png"
+    ],
+    "marketing_features": [
+     "Unlimited projects",
+     "Priority support"
+    ],
+    "unit_label": "seat",
+    "url": null
+   },
+   "price": {
+    "id": "price_1",
+    "type": "recurring",
+    "interval": "MONTH",
+    "interval_count": 1,
+    "usage_type": "licensed",
+    "trial_period_days": 14
+   }
+  }
+ },
+ "customLineItem": {
+  "object": "checkout_session_line_item",
+  "id": "csli_2",
+  "checkout_session_id": "cs_1",
+  "source_type": "CUSTOM",
+  "product_id": null,
+  "price_id": null,
+  "name": "Pro plan",
+  "description": null,
+  "unit_amount": 2900,
+  "currency": "USD",
+  "quantity": 1,
+  "subtotal": 2900,
+  "display_order": 0,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "catalog": null
+ },
+ "hostedCheckoutSession": {
+  "object": "checkout_session",
+  "id": "cs_1",
+  "account_id": "acc_1",
+  "status": "PENDING",
+  "currency": "USD",
+  "token": "tok_abc",
+  "amount_mode": "LINE_ITEMS",
+  "fixed_amount": null,
+  "final_amount": 2900,
+  "collect_address": "NONE",
+  "collect_name": false,
+  "collect_phone": false,
+  "after_completion_type": "HOSTED_PAGE",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "metadata": {},
+  "payment_link_id": "pl_1",
+  "custom_fields_schema": [
+   {
+    "key": "company",
+    "label": "Company",
+    "type": "TEXT",
+    "required": true,
+    "placeholder": null,
+    "display_order": 0
+   },
+   {
+    "key": "newsletter",
+    "label": "Newsletter",
+    "type": "CHECKBOX",
+    "required": false
+   }
+  ],
+  "custom_fields_values": {
+   "company": "Acme",
+   "newsletter": true,
+   "seats": 3
+  },
+  "line_items": [
+   {
+    "object": "checkout_session_line_item",
+    "id": "csli_1",
+    "checkout_session_id": "cs_1",
+    "source_type": "PRODUCT_PRICE",
+    "product_id": "prod_1",
+    "price_id": "price_1",
+    "name": "Pro plan",
+    "description": null,
+    "unit_amount": 2900,
+    "currency": "USD",
+    "quantity": 1,
+    "subtotal": 2900,
+    "display_order": 0,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "catalog": {
+     "product": {
+      "id": "prod_1",
+      "name": "Pro plan",
+      "description": "Everything in Pro",
+      "images": [
+       "https://cdn.example.com/pro.png"
+      ],
+      "marketing_features": [
+       "Unlimited projects",
+       "Priority support"
+      ],
+      "unit_label": "seat",
+      "url": null
+     },
+     "price": {
+      "id": "price_1",
+      "type": "recurring",
+      "interval": "MONTH",
+      "interval_count": 1,
+      "usage_type": "licensed",
+      "trial_period_days": 14
+     }
+    }
+   },
+   {
+    "object": "checkout_session_line_item",
+    "id": "csli_2",
+    "checkout_session_id": "cs_1",
+    "source_type": "CUSTOM",
+    "product_id": null,
+    "price_id": null,
+    "name": "Pro plan",
+    "description": null,
+    "unit_amount": 2900,
+    "currency": "USD",
+    "quantity": 1,
+    "subtotal": 2900,
+    "display_order": 0,
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "catalog": null
+   }
+  ],
+  "sandbox_mode": true,
+  "payment_method_types": [
+   "card",
+   "wallet"
+  ],
+  "payment_methods": [
+   {
+    "method_key": "card:visa",
+    "kind": "card",
+    "label": "Visa",
+    "customer_actions": [
+     "three_ds"
+    ],
+    "customer_countries": null
+   },
+   {
+    "method_key": "wallet:cash_app_pay",
+    "kind": "wallet",
+    "label": "Cash App Pay",
+    "customer_actions": [
+     "redirect"
+    ],
+    "customer_countries": [
+     "US"
+    ]
+   }
+  ],
+  "payment": {
+   "id": "pay_1",
+   "status": "REQUIRES_ACTION",
+   "next_action": {
+    "type": "redirect",
+    "url": "https://pay.example.com/r/1"
+   }
+  }
+ },
+ "paymentLinkCustomField": {
+  "object": "payment_link_custom_field",
+  "id": "plcf_1",
+  "payment_link_id": "pl_1",
+  "key": "company",
+  "label": "Company",
+  "type": "TEXT",
+  "required": true,
+  "placeholder": null,
+  "display_order": 0
+ },
+ "paymentLinkLineItem": {
+  "object": "payment_link_line_item",
+  "id": "plli_1",
+  "payment_link_id": "pl_1",
+  "product_id": "prod_1",
+  "price_id": "price_1",
+  "name": "Pro plan",
+  "description": null,
+  "unit_amount": 2900,
+  "currency": "USD",
+  "quantity": 1,
+  "display_order": 0,
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "paymentMethodOption": {
+  "method_key": "card:visa",
+  "kind": "card",
+  "label": "Visa",
+  "customer_actions": [
+   "three_ds"
+  ],
+  "customer_countries": null
+ },
+ "dispute": {
+  "id": "dp_1",
+  "account_id": "acc_1",
+  "payment_id": "pay_1",
+  "charge_id": "ch_1",
+  "amount": 2500,
+  "currency": "TRY",
+  "reason": "general",
+  "status": "needs_response",
+  "evidence": {},
+  "evidence_due_by": "2026-01-08T00:00:00.000Z",
+  "provider_reference": null,
+  "metadata": {},
+  "submitted_at": null,
+  "closed_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "dunningState": {
+  "id": "dun_1",
+  "subscription_id": "sub_1",
+  "status": "active",
+  "attempt_count": 1,
+  "max_attempts": 4,
+  "next_retry_at": "2026-01-03T00:00:00.000Z",
+  "last_attempt_at": "2026-01-01T00:00:00.000Z",
+  "last_failure_code": "insufficient_funds",
+  "last_decline_type": "soft",
+  "invoice_id": "inv_1",
+  "last_payment_id": "pay_1",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "invoice": {
+  "id": "inv_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "subscription_id": null,
+  "status": "draft",
+  "reason": "manual",
+  "currency": "TRY",
+  "subtotal": 1000,
+  "tax_amount": 0,
+  "discount_amount": 0,
+  "credit_amount": 0,
+  "total": 1000,
+  "amount_due": 1000,
+  "amount_paid": 0,
+  "amount_remaining": 1000,
+  "due_at": null,
+  "finalized_at": null,
+  "paid_at": null,
+  "voided_at": null,
+  "expired_at": null,
+  "public_token": null,
+  "hosted_url": null,
+  "pdf_url": null,
+  "number": null,
+  "description": null,
+  "collection_behavior": null,
+  "overdue_at": null,
+  "idempotency_key": null,
+  "customer_snapshot": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "lines": [
+   {
+    "id": "il_1",
+    "invoice_id": "inv_1",
+    "type": "custom",
+    "description": "Setup fee",
+    "quantity": 1,
+    "quantity_decimal": null,
+    "unit_amount": 1000,
+    "amount": 1000,
+    "currency": "TRY",
+    "subscription_id": null,
+    "subscription_item_id": null,
+    "price_id": null,
+    "period_start": null,
+    "period_end": null,
+    "meter_id": null,
+    "usage_quantity": null,
+    "usage_period_start": null,
+    "usage_period_end": null,
+    "metadata": {},
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "invoiceLine": {
+  "id": "il_1",
+  "invoice_id": "inv_1",
+  "type": "custom",
+  "description": "Setup fee",
+  "quantity": 1,
+  "quantity_decimal": null,
+  "unit_amount": 1000,
+  "amount": 1000,
+  "currency": "TRY",
+  "subscription_id": null,
+  "subscription_item_id": null,
+  "price_id": null,
+  "period_start": null,
+  "period_end": null,
+  "meter_id": null,
+  "usage_quantity": null,
+  "usage_period_start": null,
+  "usage_period_end": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "subscription": {
+  "id": "sub_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "payment_method_id": null,
+  "currency": "TRY",
+  "status": "active",
+  "start_date": "2026-01-01T00:00:00.000Z",
+  "end_date": null,
+  "trial_start_at": null,
+  "trial_end_at": null,
+  "billing_cycle_anchor": null,
+  "collection_behavior": null,
+  "days_until_due": null,
+  "trial_will_end_notified_at": null,
+  "renewal_reminder_sent_for": null,
+  "cancel_at_period_end": false,
+  "canceled_at": null,
+  "canceled_reason": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "items": [
+   {
+    "id": "si_1",
+    "subscription_id": "sub_1",
+    "price_id": "price_1",
+    "status": "active",
+    "quantity": 1,
+    "period_start": "2026-01-01T00:00:00.000Z",
+    "period_end": "2026-02-01T00:00:00.000Z",
+    "replaced_by_item_id": null,
+    "replaced_at": null,
+    "canceled_at": null,
+    "canceled_reason": null,
+    "metadata": {},
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "dunning_state": null
+ },
+ "subscriptionChange": {
+  "id": "sc_1",
+  "subscription_id": "sub_1",
+  "change_type": "replace_item",
+  "old_item_id": "si_1",
+  "old_price_id": "price_1",
+  "new_price_id": "price_2",
+  "old_quantity": 1,
+  "new_quantity": 1,
+  "effective_at": "2026-01-01T00:00:00.000Z",
+  "expires_at": null,
+  "proration_behavior": "create_prorations",
+  "proration_amount": 500,
+  "payment_behavior": "pending_if_incomplete",
+  "currency": "TRY",
+  "invoice_id": null,
+  "status": "applied",
+  "canceled_at": null,
+  "canceled_reason": null,
+  "superseded_by_id": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "subscriptionChangePreview": {
+  "subscription_id": "sub_1",
+  "change_type": "replace_item",
+  "effective_at": "2026-01-01T00:00:00.000Z",
+  "proration_behavior": "create_prorations",
+  "currency": "TRY",
+  "amount_due_now": 500,
+  "credit_amount": 0
+ },
+ "subscriptionItem": {
+  "id": "si_1",
+  "subscription_id": "sub_1",
+  "price_id": "price_1",
+  "status": "active",
+  "quantity": 1,
+  "period_start": "2026-01-01T00:00:00.000Z",
+  "period_end": "2026-02-01T00:00:00.000Z",
+  "replaced_by_item_id": null,
+  "replaced_at": null,
+  "canceled_at": null,
+  "canceled_reason": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "defaultBillingSettings": {
+  "collection": {
+   "default_behavior": "auto_charge",
+   "days_until_due": 7
+  },
+  "dunning": {
+   "retry_schedule_days": [
+    3,
+    5,
+    7
+   ],
+   "end_action": "cancel",
+   "retry_hard_declines": false,
+   "continue_renewals_while_past_due": false
+  },
+  "trial": {
+   "end_without_payment_method": "create_invoice",
+   "reminder_days_before": 3
+  },
+  "renewal": {
+   "reminder_days_before": 7
+  },
+  "proration": {
+   "default_behavior": "create_prorations"
+  },
+  "invoice": {
+   "number_prefix": "INV"
+  },
+  "customer_emails": {
+   "enabled": true,
+   "invoice_sent": true,
+   "payment_failed": true,
+   "receipt": true,
+   "trial_ending": true,
+   "upcoming_renewal": true,
+   "subscription_canceled": true
+  }
+ },
+ "meterEventIngestItemSample": {
+  "index": 0,
+  "id": "mev_1",
+  "status": "accepted"
+ },
+ "meterEventSample": {
+  "event_name": "api.call",
+  "timestamp": "2026-01-01T10:00:00Z",
+  "identifier": "req_1",
+  "payload": {
+   "customer_id": "cus_1",
+   "value": 1
+  }
+ },
+ "meterEventSummarySample": {
+  "window_start": "2026-01-01T00:00:00.000Z",
+  "window_end": "2026-01-02T00:00:00.000Z",
+  "value": "12.5"
+ },
+ "meterSample": {
+  "id": "mtr_1",
+  "account_id": "acc_1",
+  "event_name": "api.call",
+  "display_name": "API calls",
+  "aggregation": "sum",
+  "value_key": "value",
+  "customer_key": "customer_id",
+  "status": "active",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "checkAllowed": {
+  "allowed": true,
+  "effective": {
+   "type": "capacity",
+   "limit": 5
+  },
+  "usage": 2
+ },
+ "checkDenied": {
+  "allowed": false,
+  "code": "not_entitled",
+  "effective": null,
+  "usage": null
+ },
+ "creditAdjustment": {
+  "entries": [
+   {
+    "id": "cle_2",
+    "amount": "-5",
+    "source_id": null,
+    "idempotency_key": "adj-1",
+    "created_at": "2026-01-01T00:00:00.000Z"
+   }
+  ],
+  "balance": "95",
+  "replayed": false
+ },
+ "creditLedgerEntry": {
+  "id": "cle_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "feature_id": "feat_credit",
+  "type": "GRANT",
+  "amount": "100",
+  "period_start": null,
+  "expires_at": null,
+  "source_type": "grant",
+  "source_id": "grant_2",
+  "idempotency_key": "grant_2",
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "customerCreditBalance": {
+  "id": "ccb_1",
+  "customer_id": "cus_1",
+  "currency": "USD",
+  "amount": "1500",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "customerCreditTransaction": {
+  "id": "cct_1",
+  "customer_id": "cus_1",
+  "credit_balance_id": "ccb_1",
+  "currency": "USD",
+  "amount": "500",
+  "type": "ISSUE",
+  "reason": "MANUAL",
+  "subscription_change_id": null,
+  "invoice_id": null,
+  "invoice_line_item_id": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "feature": {
+  "id": "feat_1",
+  "account_id": "acc_1",
+  "lookup_key": "seats",
+  "name": "Seats",
+  "description": null,
+  "type": "capacity",
+  "aggregation": "max",
+  "config_kind": null,
+  "allowed_values": null,
+  "unit_label": "seat",
+  "meter_id": null,
+  "status": "active",
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "grant": {
+  "id": "grant_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "feature_id": "feat_1",
+  "value": {
+   "type": "boolean"
+  },
+  "mode": "add",
+  "reason": "trial",
+  "starts_at": "2026-01-01T00:00:00.000Z",
+  "expires_at": null,
+  "created_by": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "ingestItem": {
+  "index": 0,
+  "id": "mev_1",
+  "status": "accepted"
+ },
+ "meter": {
+  "id": "met_1",
+  "account_id": "acc_1",
+  "event_name": "api.call",
+  "display_name": "API calls",
+  "aggregation": "sum",
+  "value_key": "value",
+  "customer_key": "customer_id",
+  "status": "active",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "meterSummary": {
+  "window_start": "2026-01-01T00:00:00.000Z",
+  "window_end": "2026-01-02T00:00:00.000Z",
+  "value": "12.5"
+ },
+ "productFeature": {
+  "id": "pf_1",
+  "account_id": "acc_1",
+  "product_id": "prod_1",
+  "price_id": null,
+  "feature_id": "feat_1",
+  "value": {
+   "type": "capacity",
+   "limit": 5
+  },
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "resolvedEntitlement": {
+  "feature": {
+   "id": "feat_1",
+   "account_id": "acc_1",
+   "lookup_key": "seats",
+   "name": "Seats",
+   "description": null,
+   "type": "boolean",
+   "aggregation": "any",
+   "config_kind": null,
+   "allowed_values": null,
+   "unit_label": null,
+   "meter_id": null,
+   "status": "active",
+   "metadata": {},
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "effective": {
+   "type": "boolean"
+  },
+  "sources": [
+   {
+    "type": "grant",
+    "id": "grant_1",
+    "value": {
+     "type": "boolean"
+    }
+   }
+  ]
+ },
+ "paymentMethod": {
+  "object": "payment_method",
+  "id": "pm_1",
+  "account_id": "acc_1",
+  "customer_id": "cus_1",
+  "kind": "card",
+  "method_key": "card:visa",
+  "display_brand": "visa",
+  "display_suffix": "1111",
+  "status": "ACTIVE",
+  "is_guest": false,
+  "country": "TR",
+  "details": {
+   "brand": "visa",
+   "acceptance_networks": [
+    "visa"
+   ],
+   "funding": "credit",
+   "issuer": "Test Bank",
+   "iin": 411111,
+   "exp_month": 12,
+   "exp_year": 2030,
+   "holder_name_masked": "A*** L****"
+  },
+  "save_preference": {
+   "requested": true,
+   "affected": true
+  },
+  "fingerprint": "fp_1",
+  "second_fingerprint": null,
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "paymentProvider": {
+  "object": "payment_provider",
+  "identifier": "test_psp",
+  "name": "Test PSP",
+  "family": "test",
+  "countries": [
+   "TR"
+  ],
+  "environments": [
+   "production",
+   "sandbox"
+  ],
+  "definition_hash": "sha256:abc",
+  "credentials_fields": [
+   {
+    "key": "api_key",
+    "label": "API key",
+    "secret": true,
+    "required": true,
+    "help_text": null,
+    "placeholder": "sk_live_...",
+    "order": 1
+   }
+  ],
+  "options_fields": [
+   {
+    "key": "statement_descriptor",
+    "label": "Descriptor",
+    "secret": false,
+    "required": false,
+    "help_text": null,
+    "placeholder": null,
+    "order": null
+   }
+  ],
+  "credentials_schema": {
+   "type": "object",
+   "properties": {
+    "api_key": {
+     "type": "string"
+    }
+   }
+  },
+  "options_schema": null,
+  "ingest": {
+   "kind": "webhook"
+  },
+  "method_kinds": [
+   "card"
+  ],
+  "method_keys": [
+   "card:visa"
+  ],
+  "capabilities": [
+   {
+    "method": "card:visa",
+    "charge": {
+     "flows": [
+      "pay"
+     ],
+     "installments": {
+      "counts": [
+       2,
+       3,
+       6
+      ]
+     },
+     "amountMinor": {
+      "min": "100",
+      "max": "10000000"
+     }
+    }
+   }
+  ],
+  "suggested_allowed_capabilities": [
+   {
+    "method": "card:visa",
+    "charge": {
+     "flows": [
+      "pay"
+     ],
+     "installments": {
+      "counts": [
+       2,
+       3,
+       6
+      ]
+     },
+     "amountMinor": {
+      "min": "100",
+      "max": "10000000"
+     }
+    }
+   }
+  ]
+ },
+ "providerConfig": {
+  "object": "payment_provider_config",
+  "id": "ppc_1",
+  "account_id": "acc_1",
+  "name": "Main account",
+  "provider_identifier": "test_psp",
+  "status": "active",
+  "webhook_url": "https://api.hsrcpay.com/v1/ingest/ppc_1",
+  "credentials": {
+   "api_key": {
+    "secret": true,
+    "set": true,
+    "hint": "9f2a"
+   }
+  },
+  "options": {
+   "statement_descriptor": "ACME"
+  },
+  "allowed_capabilities": [
+   {
+    "method": "card:visa",
+    "charge": {
+     "flows": [
+      "pay"
+     ],
+     "installments": {
+      "counts": [
+       2,
+       3,
+       6
+      ]
+     },
+     "amountMinor": {
+      "min": "100",
+      "max": "10000000"
+     }
+    }
+   }
+  ],
+  "definition_hash_at_write": "sha256:abc",
+  "definition_issues": [],
+  "metadata": {},
+  "deleted": false,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "account": {
+  "id": "acc_1",
+  "workspace_id": null,
+  "name": "Acme",
+  "country": "TR",
+  "currency": "TRY",
+  "timezone": "Europe/Istanbul",
+  "prod_account_id": null,
+  "deleted": false,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "object": "account"
+ },
+ "accountSetting": {
+  "key": "currencies.default",
+  "group": "currencies",
+  "type": "enum",
+  "label": "Default currency",
+  "description": "Currency used by payments created without an explicit currency.",
+  "value": "TRY",
+  "default": "TRY",
+  "is_overridden": false,
+  "schema": {
+   "options": [
+    "USD",
+    "TRY",
+    "EUR",
+    "GBP"
+   ]
+  },
+  "ceiling": null,
+  "sensitive": false,
+  "updated_at": null,
+  "updated_by": null
+ },
+ "accountSettings": {
+  "object": "account_settings",
+  "mode": "sandbox",
+  "settings": [
+   {
+    "key": "currencies.default",
+    "group": "currencies",
+    "type": "enum",
+    "label": "Default currency",
+    "description": "Currency used by payments created without an explicit currency.",
+    "value": "TRY",
+    "default": "TRY",
+    "is_overridden": false,
+    "schema": {
+     "options": [
+      "USD",
+      "TRY",
+      "EUR",
+      "GBP"
+     ]
+    },
+    "ceiling": null,
+    "sensitive": false,
+    "updated_at": null,
+    "updated_by": null
+   },
+   {
+    "key": "card_data.cache_ttl",
+    "group": "card_data",
+    "type": "duration",
+    "label": "Card data cache duration",
+    "description": "Currency used by payments created without an explicit currency.",
+    "value": 600,
+    "default": 600,
+    "is_overridden": false,
+    "schema": {
+     "min": 60,
+     "max": 900,
+     "step": 60,
+     "unit": "s"
+    },
+    "ceiling": 900,
+    "sensitive": true,
+    "updated_at": null,
+    "updated_by": null
+   }
+  ]
+ },
+ "activityEvent": {
+  "id": "evt_1",
+  "occurred_at": "2026-01-01T00:00:00.000Z",
+  "action": "payment_link.create",
+  "category": "CHANGE",
+  "outcome": "SUCCESS",
+  "severity": "INFO",
+  "description": "Created payment link pl_1",
+  "actor": {
+   "type": "API_KEY",
+   "id": "ski_1",
+   "label": "Server key"
+  },
+  "resource": {
+   "type": "payment_link",
+   "id": "pl_1",
+   "label": null
+  },
+  "target": null,
+  "permission": "payment:link:create",
+  "reason": null,
+  "changes": null,
+  "request_id": null
+ },
+ "activityPage": {
+  "entries": [
+   {
+    "id": "evt_1",
+    "occurred_at": "2026-01-01T00:00:00.000Z",
+    "action": "payment_link.create",
+    "category": "CHANGE",
+    "outcome": "SUCCESS",
+    "severity": "INFO",
+    "description": "Created payment link pl_1",
+    "actor": {
+     "type": "API_KEY",
+     "id": "ski_1",
+     "label": "Server key"
+    },
+    "resource": {
+     "type": "payment_link",
+     "id": "pl_1",
+     "label": null
+    },
+    "target": null,
+    "permission": "payment:link:create",
+    "reason": null,
+    "changes": null,
+    "request_id": null
+   }
+  ],
+  "next_cursor": null
+ },
+ "billingSettings": {
+  "collection": {
+   "default_behavior": "auto_charge",
+   "days_until_due": 7
+  },
+  "dunning": {
+   "retry_schedule_days": [
+    3,
+    5,
+    7
+   ],
+   "end_action": "cancel",
+   "retry_hard_declines": false,
+   "continue_renewals_while_past_due": false
+  },
+  "trial": {
+   "end_without_payment_method": "create_invoice",
+   "reminder_days_before": 3
+  },
+  "renewal": {
+   "reminder_days_before": 7
+  },
+  "proration": {
+   "default_behavior": "create_prorations"
+  },
+  "invoice": {
+   "number_prefix": "INV"
+  },
+  "customer_emails": {
+   "enabled": true,
+   "invoice_sent": true,
+   "payment_failed": true,
+   "receipt": true,
+   "trial_ending": true,
+   "upcoming_renewal": true,
+   "subscription_canceled": true
+  }
+ },
+ "paymentLink": {
+  "object": "payment_link",
+  "id": "pl_1",
+  "account_id": "acc_1",
+  "name": "Pro monthly",
+  "status": "ACTIVE",
+  "currency": "USD",
+  "amount_mode": "FIXED",
+  "fixed_amount": 1000,
+  "customer_input_min": null,
+  "customer_input_max": null,
+  "customer_input_preset": null,
+  "collect_address": "NONE",
+  "collect_phone": false,
+  "after_completion_type": "HOSTED_PAGE",
+  "after_completion_url": null,
+  "after_completion_message": null,
+  "expires_at": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "paymentLinkStats": {
+  "object": "payment_link_stats",
+  "payment_link_id": "pl_1",
+  "total_payments": 3,
+  "successful_payments": 2,
+  "failed_payments": 1,
+  "pending_payments": 0,
+  "success_rate": 0.6667,
+  "revenue_by_currency": [
+   {
+    "currency": "USD",
+    "amount_minor": "2000"
+   }
+  ],
+  "recent_payments": [
+   {
+    "id": "pay_1",
+    "amount_minor": "1000",
+    "currency": "USD",
+    "status": "SUCCEEDED",
+    "checkout_session_id": "cs_1",
+    "customer_label": null,
+    "created_at": "2026-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "paymentsSummary": {
+  "start": "2026-01-01",
+  "end": "2026-01-01",
+  "currencies": [
+   {
+    "currency": "USD",
+    "gross_volume": 5000,
+    "payment_count": 4,
+    "refunded_amount": 1000,
+    "refund_count": 1,
+    "disputed_amount": 0,
+    "dispute_count": 0,
+    "dispute_lost_amount": 0,
+    "net_volume": 4000,
+    "series": [
+     {
+      "date": "2026-01-01",
+      "gross_volume": 5000,
+      "refunded_amount": 1000,
+      "net_volume": 4000,
+      "payment_count": 4
+     }
+    ]
+   }
+  ]
+ },
+ "reportCurrency": {
+  "currency": "USD",
+  "gross_volume": 5000,
+  "payment_count": 4,
+  "refunded_amount": 1000,
+  "refund_count": 1,
+  "disputed_amount": 0,
+  "dispute_count": 0,
+  "dispute_lost_amount": 0,
+  "net_volume": 4000,
+  "series": [
+   {
+    "date": "2026-01-01",
+    "gross_volume": 5000,
+    "refunded_amount": 1000,
+    "net_volume": 4000,
+    "payment_count": 4
+   }
+  ]
+ },
+ "reportExport": {
+  "type": "payments",
+  "filename": "payments-2026-01-01.csv",
+  "content_type": "text/csv",
+  "content": "id,amount\npay_1,1000\n",
+  "row_count": 1
+ },
+ "settingsAuditEntry": {
+  "object": "account_audit_log",
+  "id": "aud_1",
+  "account_id": "acc_1",
+  "actor_type": "user",
+  "actor_id": "usr_1",
+  "action": "settings.updated",
+  "resource_type": "account_setting",
+  "resource_id": "currencies.default",
+  "scope_type": "account",
+  "scope_id": "acc_1",
+  "before": "USD",
+  "after": "TRY",
+  "request_id": null,
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "webhook": {
+  "object": "webhook",
+  "id": "wh_1",
+  "account_id": "acc_1",
+  "endpoint": "https://merchant.example/hooks",
+  "enabled_events": [
+   "payment.succeeded"
+  ],
+  "secret": "whsec_***abc123",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "webhookAttempt": {
+  "object": "webhook_delivery_attempt",
+  "id": "wda_1",
+  "delivery_id": "wd_1",
+  "status": "SUCCEEDED",
+  "response_code": 200,
+  "response_body": "ok",
+  "response_body_length": 2,
+  "fail_reason": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "webhookDelivery": {
+  "object": "webhook_delivery",
+  "id": "wd_1",
+  "webhook_id": "wh_1",
+  "event_id": "ev_1",
+  "event_type": "payment.succeeded",
+  "status": "SUCCEEDED",
+  "attempts": 1,
+  "next_retry_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "webhookSecret": {
+  "webhook_id": "wh_1",
+  "secret": "whsec_test_1"
+ },
+ "configRouting": {
+  "config_id": "ppc_1",
+  "policy": {
+   "id": "rpol_1",
+   "version": 3
+  },
+  "referenced": true,
+  "references": [
+   {
+    "policy_id": "rpol_1",
+    "policy_version": 3,
+    "rule_id": "rprl_1",
+    "priority": 10,
+    "position": 1,
+    "strategy": "ordered"
+   }
+  ]
+ },
+ "feeRule": {
+  "object": "payment_provider_config_fee_rule",
+  "id": "fr_1",
+  "payment_provider_config_id": "ppc_1",
+  "method_key": "card:visa",
+  "installments": null,
+  "card_origin": "domestic",
+  "currency": "TRY",
+  "percent_bps": 290,
+  "fixed_minor": "25",
+  "fixed_currency": "TRY",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "feeRuleOptions": {
+  "object": "payment_provider_config_fee_rule_options",
+  "methods": [
+   {
+    "method_key": "card:visa",
+    "label": "Visa",
+    "kind": "card",
+    "supports_installments": true,
+    "installment_counts": [
+     2,
+     3,
+     6
+    ],
+    "card_origin_applicable": true
+   }
+  ],
+  "supports_installments": true,
+  "card_origins": [
+   "domestic",
+   "international"
+  ],
+  "currencies": [
+   "USD",
+   "TRY",
+   "EUR",
+   "GBP"
+  ],
+  "percent_bps": {
+   "min": 0,
+   "max": 10000
+  }
+ },
+ "feeRuleView": {
+  "object": "payment_provider_config_fee_rule",
+  "id": "fr_1",
+  "payment_provider_config_id": "ppc_1",
+  "method_key": "card:visa",
+  "installments": null,
+  "card_origin": "domestic",
+  "currency": "TRY",
+  "percent_bps": 290,
+  "fixed_minor": "25",
+  "fixed_currency": "TRY",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "method_label": "Visa",
+  "method_kind": "card",
+  "installments_label": "Single payment",
+  "percent": "2.90"
+ },
+ "providerField": {
+  "key": "api_key",
+  "label": "API key",
+  "secret": true,
+  "required": true,
+  "help_text": null,
+  "placeholder": "sk_live_...",
+  "order": 1
+ },
+ "searchHit": {
+  "resource": "customer",
+  "id": "cus_1",
+  "name": "Ada Lovelace",
+  "email": "ada@example.com"
+ }
+}
