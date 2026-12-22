@@ -6,8 +6,9 @@ namespace Hsrcpay\Tests\Unit;
 
 use GuzzleHttp\Psr7\Response;
 use Hsrcpay\Exception\ApiException;
+use Hsrcpay\Exception\ConnectionException;
+use Hsrcpay\Exception\ValidationException;
 use Hsrcpay\HsrcpayClient;
-use Hsrcpay\Model\InstallationAccount;
 use Hsrcpay\OAuth\OAuth;
 use Hsrcpay\OAuth\Pkce;
 use Hsrcpay\Tests\Support\Fixtures;
@@ -35,7 +36,7 @@ final class OAuthTest extends TestCase
 
     private static function oauth(MockHttpClient $http, ?string $secret = null): OAuth
     {
-        return new OAuth('hsrcpay_wordpress', $secret, TestClient::options($http, null, true, 2), 'https://dashboard.test/');
+        return new OAuth('hsrcpay_wordpress', $secret, TestClient::options($http), 'https://dashboard.test/');
     }
 
     public function testPkceMatchesTheRfc7636Example(): void
@@ -95,19 +96,23 @@ final class OAuthTest extends TestCase
         );
     }
 
-    public function testRefreshReturnsTypedTokens(): void
+    public function testRefreshReturnsTheTokens(): void
     {
         $http = new MockHttpClient(MockHttpClient::ok(self::token()));
 
         $token = self::oauth($http, 'secret')->refresh('hsrt_old');
 
         self::assertSame(['grant_type' => 'refresh_token', 'client_id' => 'hsrcpay_wordpress', 'client_secret' => 'secret', 'refresh_token' => 'hsrt_old'], $http->lastJson());
-        self::assertSame(self::ACCESS_TOKEN, $token->access_token);
-        self::assertSame(900, $token->expires_in);
-        self::assertSame('hsrt_new', $token->refresh_token);
-        self::assertInstanceOf(InstallationAccount::class, $token->accounts[0]);
-        self::assertSame('ac_1', $token->accounts[0]->account_id);
-        self::assertSame('***', $token->__debugInfo()['refresh_token']);
+        self::assertSame(self::ACCESS_TOKEN, $token['access_token']);
+        self::assertSame(900, $token['expires_in']);
+        self::assertSame('hsrt_new', $token['refresh_token']);
+        self::assertSame('ac_1', $token['accounts'][0]['account_id']);
+    }
+
+    public function testRefusesAnAnswerWithoutTokens(): void
+    {
+        $this->expectException(ConnectionException::class);
+        self::oauth(new MockHttpClient(MockHttpClient::ok(['object' => 'installation_token'])))->refresh('hsrt_old');
     }
 
     public function testRevoke(): void
@@ -123,7 +128,7 @@ final class OAuthTest extends TestCase
     public function testAccessTokenClientSendsTheTokenAndTheAccount(): void
     {
         $http = new MockHttpClient(MockHttpClient::ok(Fixtures::get('payment')));
-        $client = HsrcpayClient::withAccessToken(self::ACCESS_TOKEN, TestClient::options($http, null, true, 0));
+        $client = HsrcpayClient::withAccessToken(self::ACCESS_TOKEN, TestClient::options($http, 0));
 
         $client->payments->retrieve('pay_1', ['account_id' => 'ac_1']);
 
@@ -133,8 +138,8 @@ final class OAuthTest extends TestCase
 
     public function testAccessTokenClientRefusesApiKeys(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('not an API key');
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('accessToken is an API key');
         HsrcpayClient::withAccessToken('sk_test_1');
     }
 

@@ -7,7 +7,7 @@
       "include-component-in-tag": false,
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
-        { "type": "generic", "path": "src/Version.php" }
+        { "type": "generic", "path": "src/Internal/HttpClient.php" }
       ],
       "changelog-sections": [
         { "type": "feat", "section": "Features" },

@@ -8,9 +8,8 @@ declare(strict_types=1);
  *     HSRCPAY_API_KEY=sk_test_... php examples/payment.php pm_...
  */
 
-use Hsrcpay\Enum\RefundReason;
+use Hsrcpay\ErrorKind;
 use Hsrcpay\Exception\ApiException;
-use Hsrcpay\Exception\ErrorClassifier;
 use Hsrcpay\HsrcpayClient;
 use Hsrcpay\RequestOptions;
 
@@ -35,16 +34,16 @@ try {
 
     // The idempotency key makes a retry of the confirm safe, so the SDK retries it on 429/502/503/504.
     $confirmed = $hsrcpay->payments->confirm(
-        $payment->id,
+        $payment['id'],
         ['payment_method' => ['id' => $paymentMethodId]],
         new RequestOptions(idempotencyKey: 'order-1042-confirm'),
     );
-    echo "Payment {$confirmed->payment->id} is {$confirmed->payment->status}\n";
+    echo "Payment {$confirmed['payment']['id']} is {$confirmed['payment']['status']}\n";
 
-    $refunded = $hsrcpay->payments->refund($confirmed->payment->id, ['reason' => RefundReason::CUSTOMER_REQUEST]);
-    echo "Refund requested, status {$refunded->status}\n";
+    $refunded = $hsrcpay->payments->refund($confirmed['payment']['id'], ['reason' => 'CUSTOMER_REQUEST']);
+    echo "Refund requested, status {$refunded['status']}\n";
 } catch (ApiException $error) {
-    $kind = ErrorClassifier::classify($error)->kind->value;
+    $kind = ErrorKind::of($error);
     fwrite(\STDERR, "API error {$error->status} ({$kind}): {$error->getMessage()}, request id {$error->requestId}\n");
     exit(1);
 }

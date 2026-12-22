@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 
 use Hsrcpay\Exception\HsrcpayException;
-use Hsrcpay\Webhook\WebhookSignature;
+use Hsrcpay\Webhook;
 
 require __DIR__.'/../vendor/autoload.php';
 
@@ -19,7 +19,7 @@ $payload = (string) file_get_contents('php://input');
 $signature = $_SERVER['HTTP_X_HSRCPAY_SIGNATURE'] ?? null;
 
 try {
-    $event = WebhookSignature::constructEvent($payload, is_string($signature) ? $signature : null, $secret);
+    $event = Webhook::constructEvent($payload, is_string($signature) ? $signature : null, $secret);
 } catch (HsrcpayException $error) {
     http_response_code(400);
     echo 'Invalid webhook';
@@ -28,9 +28,9 @@ try {
 }
 
 // The event id is stable across delivery retries: store it and skip ids you have already handled.
-switch ($event->event) {
+switch ($event['event'] ?? null) {
     case 'payment.succeeded':
-        // Mark the order paid. `$event->data->object` is the payment as the API sent it.
+        // Mark the order paid. `$event['data']['object']` is the payment as the API sent it.
         break;
     default:
         // Acknowledge events you do not handle, or they are retried.

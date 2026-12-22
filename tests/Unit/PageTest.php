@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Hsrcpay\Tests\Unit;
 
-use Hsrcpay\Model;
 use Hsrcpay\Tests\Support\Fixtures;
 use Hsrcpay\Tests\Support\MockHttpClient;
 use Hsrcpay\Tests\Support\TestClient;
@@ -24,14 +23,13 @@ final class PageTest extends TestCase
         );
 
         $page = TestClient::secret($http)->customers->list(['limit' => 1, 'external_reference' => 'x']);
-        self::assertTrue($page->hasNext());
+        self::assertTrue($page->hasNextPage());
         self::assertSame(3, $page->total);
-        self::assertCount(1, $page);
+        self::assertCount(1, $page->data);
 
         $ids = [];
-        foreach ($page->autoPagingIterator() as $item) {
-            self::assertInstanceOf(Model\Customer::class, $item);
-            $ids[] = $item->id;
+        foreach ($page as $item) {
+            $ids[] = $item['id'];
         }
 
         self::assertSame([$customer['id'], 'cus_2', 'cus_3'], $ids);
@@ -45,9 +43,9 @@ final class PageTest extends TestCase
         $http = new MockHttpClient(MockHttpClient::page([Fixtures::get('customer')]));
         $page = TestClient::secret($http)->customers->list();
 
-        self::assertFalse($page->hasNext());
+        self::assertFalse($page->hasNextPage());
         self::assertNull($page->nextPage());
-        self::assertCount(1, iterator_to_array($page->autoPagingIterator(), false));
+        self::assertCount(1, iterator_to_array($page, false));
         self::assertCount(1, $http->requests);
     }
 }
