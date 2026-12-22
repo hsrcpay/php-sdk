@@ -4,16 +4,15 @@ declare(strict_types=1);
 
 namespace Hsrcpay\Tests\E2E;
 
-use Hsrcpay\ClientOptions;
 use Hsrcpay\Exception\ApiException;
 use Hsrcpay\Exception\ConnectionException;
 use Hsrcpay\Exception\TimeoutException;
 use Hsrcpay\HsrcpayClient;
 use Hsrcpay\HsrcpayPublicClient;
+use Hsrcpay\Internal\HttpClient;
 use Hsrcpay\RequestOptions;
 use Hsrcpay\Tests\Support\Fixtures;
-use Hsrcpay\Version;
-use Hsrcpay\Webhook\WebhookSignature;
+use Hsrcpay\Webhook;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -46,10 +45,10 @@ final class ClientFlowTest extends TestCase
 
         $client = self::secretClient();
         $created = $client->customers->create(['name' => 'Ada Lovelace', 'email' => 'ada@example.com', 'metadata' => []]);
-        $intent = $client->payments->create(['amount' => 1999, 'currency' => 'TRY', 'customer_id' => $created->id, 'account_id' => 'acc_1']);
-        $public = new HsrcpayPublicClient('pk_test_e2e', new ClientOptions(baseUrl: self::$server->baseUrl, validateResponses: true));
-        $confirmed = $public->payments->confirm($intent->id, ['payment_method' => ['id' => 'pm_1']], new RequestOptions(idempotencyKey: 'confirm-1'));
-        $final = $client->payments->retrieve($intent->id, ['include_charges' => true]);
+        $intent = $client->payments->create(['amount' => 1999, 'currency' => 'TRY', 'customer_id' => $created['id'], 'account_id' => 'acc_1']);
+        $public = new HsrcpayPublicClient('pk_test_e2e', ['base_url' => self::$server->baseUrl]);
+        $confirmed = $public->payments->confirm($intent['id'], ['payment_method' => ['id' => 'pm_1']], new RequestOptions(idempotencyKey: 'confirm-1'));
+        $final = $client->payments->retrieve($intent['id'], ['include_charges' => true]);
 
         $requests = self::$server->requests();
         self::assertCount(4, $requests);
@@ -57,7 +56,7 @@ final class ClientFlowTest extends TestCase
         self::assertSame('{"name":"Ada Lovelace","email":"ada@example.com","metadata":{}}', $requests[0]['body']);
         self::assertSame('Bearer sk_test_e2e', $requests[0]['headers']['authorization']);
         self::assertSame('application/json', $requests[0]['headers']['content-type']);
-        self::assertStringStartsWith('hsrcpay-php/'.Version::SDK_VERSION.' PHP/', $requests[0]['headers']['user-agent']);
+        self::assertSame('hsrcpay-php/'.HttpClient::VERSION, $requests[0]['headers']['user-agent']);
         self::assertSame(['POST', '/v1/payments?account_id=acc_1'], [$requests[1]['method'], $requests[1]['uri']]);
         self::assertSame(['POST', '/v1/payments/pay_1/confirm'], [$requests[2]['method'], $requests[2]['uri']]);
         self::assertSame('Bearer pk_test_e2e', $requests[2]['headers']['authorization']);
@@ -76,7 +75,7 @@ final class ClientFlowTest extends TestCase
 
         $payment = self::secretClient()->payments->retrieve('pay_1');
 
-        self::assertSame('pay_1', $payment->id);
+        self::assertSame('pay_1', $payment['id']);
         self::assertCount(3, self::$server->requests());
     }
 
@@ -93,7 +92,7 @@ final class ClientFlowTest extends TestCase
             self::fail('Expected ApiException');
         } catch (ApiException $error) {
             self::assertSame(404, $error->status);
-            self::assertSame('Payment not found', $error->getMessage());
+            self::assertSame('Payment not found (request req_404)', $error->getMessage());
             self::assertSame('req_404', $error->requestId);
         }
     }
@@ -107,8 +106,8 @@ final class ClientFlowTest extends TestCase
         ]);
 
         $ids = [];
-        foreach (self::secretClient()->customers->list(['limit' => 1])->autoPagingIterator() as $item) {
-            $ids[] = $item->id;
+        foreach (self::secretClient()->customers->list(['limit' => 1]) as $item) {
+            $ids[] = $item['id'];
         }
 
         self::assertSame([$customer['id'], 'cus_2'], $ids);
@@ -127,13 +126,13 @@ final class ClientFlowTest extends TestCase
     public function testTimesOut(): void
     {
         self::$server->script([['delay' => 1.5, 'body' => self::ok(Fixtures::get('payment'))]]);
-        $client = new HsrcpayClient('sk_test_e2e', new ClientOptions(baseUrl: self::$server->baseUrl, timeout: 0.3, maxRetries: 0));
+        $client = new HsrcpayClient('sk_test_e2e', ['base_url' => self::$server->baseUrl, 'timeout' => 0.3, 'max_retries' => 0]);
 
         try {
             $client->payments->retrieve('pay_1');
             self::fail('Expected TimeoutException');
         } catch (TimeoutException $error) {
-            self::assertSame(0.3, $error->timeout);
+            self::assertStringContainsString('0.3', $error->getMessage());
         }
         // Let the server finish the slow reply before the next test.
         usleep(1_300_000);
@@ -145,7 +144,7 @@ final class ClientFlowTest extends TestCase
 
         $this->expectException(TimeoutException::class);
         try {
-            self::secretClient()->payments->capture('pay_1', new RequestOptions(timeout: 0.2));
+            self::secretClient()->payments->capture('pay_1', new RequestOptions(timeout: 0.2, maxRetries: 0));
         } finally {
             usleep(900_000);
         }
@@ -153,7 +152,7 @@ final class ClientFlowTest extends TestCase
 
     public function testConnectionRefused(): void
     {
-        $client = new HsrcpayClient('sk_test_e2e', new ClientOptions(baseUrl: 'http://127.0.0.1:'.MockServer::freePort(), maxRetries: 0));
+        $client = new HsrcpayClient('sk_test_e2e', ['base_url' => 'http://127.0.0.1:'.MockServer::freePort(), 'max_retries' => 0]);
 
         try {
             $client->payments->retrieve('pay_1');
@@ -175,17 +174,15 @@ final class ClientFlowTest extends TestCase
         ]);
         $header = 'sha256='.hash_hmac('sha256', $payload, 'whsec_e2e');
 
-        $event = WebhookSignature::constructEvent($payload, $header, 'whsec_e2e');
+        $event = Webhook::constructEvent($payload, $header, 'whsec_e2e');
 
-        self::assertTrue($event->sandboxMode);
-        $object = $event->data->object;
-        self::assertIsArray($object);
-        self::assertSame('pay_1', $object['id'] ?? null);
+        self::assertTrue($event['sandboxMode']);
+        self::assertSame(['object' => Fixtures::get('payment')], $event['data']);
     }
 
     private static function secretClient(): HsrcpayClient
     {
-        return new HsrcpayClient('sk_test_e2e', new ClientOptions(baseUrl: self::$server->baseUrl, retryDelay: 0.01, validateResponses: true));
+        return new HsrcpayClient('sk_test_e2e', ['base_url' => self::$server->baseUrl, 'retry_delay' => 0.01]);
     }
 
     /**

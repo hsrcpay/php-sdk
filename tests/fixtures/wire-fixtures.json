@@ -213,7 +213,11 @@
    }
   },
   "next_action": null,
-  "routing_origin": null
+  "routing_origin": null,
+  "refunded_amount": 0,
+  "purpose": "payment",
+  "wallet_id": null,
+  "wallet_amount": 0
  },
  "preferences": {
   "capture": "automatic",
@@ -237,7 +241,10 @@
   "provider_quote_id": null,
   "overpay_return": false,
   "created_at": "2026-01-01T00:00:00.000Z",
-  "updated_at": "2026-01-01T00:00:00.000Z"
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "payment_id": "pay_1",
+  "target": "original",
+  "wallet_id": null
  },
  "timelineEntry": {
   "id": "evt_1",
@@ -1672,7 +1679,19 @@
     "type": "redirect",
     "url": "https://pay.example.com/r/1"
    }
-  }
+  },
+  "wallet_ids": [
+   "wal_1"
+  ],
+  "top_up_wallet_id": null,
+  "wallets": [
+   {
+    "id": "wal_1",
+    "name": null,
+    "currency": "TRY",
+    "available": 1500
+   }
+  ]
  },
  "paymentLinkCustomField": {
   "object": "payment_link_custom_field",
@@ -2749,5 +2768,127 @@
   "id": "cus_1",
   "name": "Ada Lovelace",
   "email": "ada@example.com"
+ },
+ "customerWallet": {
+  "object": "wallet",
+  "id": "wal_1",
+  "account_id": "acc_1",
+  "customer_id": null,
+  "currency": "TRY",
+  "name": null,
+  "status": "active",
+  "balance": "1500",
+  "held": "1500",
+  "available": "1500",
+  "granted": "1500",
+  "sequence": 1,
+  "metadata": {},
+  "archived_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "walletTransaction": {
+  "object": "wallet_transaction",
+  "id": "wal_1",
+  "wallet_id": "wal_1",
+  "sequence": 1,
+  "type": "credit",
+  "amount": "1500",
+  "balance_after": "1500",
+  "held_after": "1500",
+  "hold_id": null,
+  "reverses_transaction_id": null,
+  "allocations": [
+   {
+    "grant_id": "wgr_1",
+    "amount": "500"
+   }
+  ],
+  "origin": "api",
+  "customer_id": null,
+  "idempotency_key": null,
+  "source_type": null,
+  "source_id": null,
+  "description": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "walletGrant": {
+  "object": "wallet_grant",
+  "id": "wal_1",
+  "wallet_id": "wal_1",
+  "kind": "promotion",
+  "amount": "1500",
+  "remaining": "1500",
+  "expires_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z"
+ },
+ "walletHold": {
+  "object": "wallet_hold",
+  "id": "wal_1",
+  "wallet_id": "wal_1",
+  "amount": "1500",
+  "captured_amount": "1500",
+  "status": "open",
+  "origin": "api",
+  "idempotency_key": null,
+  "source_type": null,
+  "source_id": null,
+  "description": null,
+  "metadata": {},
+  "expires_at": null,
+  "closed_at": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "walletAutoTopUp": {
+  "object": "wallet_auto_top_up",
+  "id": "wal_1",
+  "wallet_id": "wal_1",
+  "account_id": "acc_1",
+  "payment_method_id": "pm_1",
+  "threshold": "1500",
+  "amount": "1500",
+  "monthly_limit": null,
+  "charged_this_month": "1500",
+  "status": "active",
+  "failure_count": 1,
+  "failure_code": null,
+  "next_attempt_at": null,
+  "payment_id": null,
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
+ },
+ "walletStatement": {
+  "object": "wallet_statement",
+  "wallet_id": "wal_1",
+  "currency": "TRY",
+  "from": null,
+  "to": null,
+  "opening_balance": "1500",
+  "closing_balance": "1500",
+  "credited": "1500",
+  "debited": "1500",
+  "expired": "1500",
+  "reversed": "1500",
+  "transaction_count": 1
+ },
+ "walletGiftCode": {
+  "object": "wallet_gift_code",
+  "id": "wal_1",
+  "account_id": "acc_1",
+  "code": null,
+  "code_last4": "AB12",
+  "currency": "TRY",
+  "amount": "1500",
+  "grant_kind": null,
+  "credit_expires_at": null,
+  "expires_at": null,
+  "status": "active",
+  "redeemed_wallet_id": null,
+  "redeemed_at": null,
+  "metadata": {},
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z"
  }
 }
