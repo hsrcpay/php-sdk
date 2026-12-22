@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/hsrcpay/php-sdk/compare/v1.1.0...v2.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* names and signatures change. UPGRADING.md lists each one.
+
+### Features
+
+* generate the SDK from the OpenAPI document with sdkgen ([#9](https://github.com/hsrcpay/php-sdk/issues/9)) ([b380926](https://github.com/hsrcpay/php-sdk/commit/b3809266eb6dcf2667f67b1c34c1ef0e8107bc6c))
+
 ## [1.1.0](https://github.com/hsrcpay/php-sdk/compare/v1.0.0...v1.1.0) (2026-12-11)
 
 
