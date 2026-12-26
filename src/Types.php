@@ -63,7 +63,7 @@ namespace Hsrcpay;
  * @phpstan-type RoutingPolicyVersionStatus 'active'|'archived'
  * @phpstan-type RunRoutingTestCaseParamsSource 'draft'|'active'
  * @phpstan-type RoutingTestCaseResultMismatch 'matched_rule_id'|'first_config_id'|'blocked'
- * @phpstan-type RetrievePaymentProviderParamsSandboxMode 'true'|'false'
+ * @phpstan-type BooleanText 'true'|'false'
  * @phpstan-type PaymentProviderBrowserWindow 'inline'|'popup'
  * @phpstan-type PaymentProviderConfigStatus 'active'|'disabled'
  * @phpstan-type PaymentProviderConfigRoutingReferenceTargetKind 'config'|'split'|'cheapest'
@@ -147,6 +147,8 @@ namespace Hsrcpay;
  * @phpstan-type MeterEventSummariesParamsValueGroupingWindow 'hour'|'day'
  * @phpstan-type MeterEventIngestItemStatus 'accepted'|'duplicate'|'invalid'
  * @phpstan-type AccountCountry 'US'|'TR'
+ * @phpstan-type AccountRequirementsStatus 'clear'|'attention_required'|'restricted'
+ * @phpstan-type AccountPartnerSuspensionLevel 'workspace'|'account'
  * @phpstan-type UpdateAccountParamsTimezone 'Europe/Istanbul'|'Europe/London'|'Europe/Berlin'|'Europe/Paris'|'Europe/Moscow'|'America/New_York'|'America/Chicago'|'America/Denver'|'America/Los_Angeles'|'America/Sao_Paulo'|'Asia/Tokyo'|'Asia/Shanghai'|'Asia/Singapore'|'Asia/Dubai'|'Asia/Kolkata'|'Asia/Bangkok'|'Australia/Sydney'|'Australia/Melbourne'|'Africa/Johannesburg'|'Africa/Cairo'|'Pacific/Auckland'|'Pacific/Honolulu'|'UTC'
  * @phpstan-type AccountSettingsMode 'live'|'sandbox'
  * @phpstan-type AccountAuditLogActorType 'user'|'api_key'|'system'
@@ -415,10 +417,13 @@ namespace Hsrcpay;
  * @phpstan-type ConfirmPaymentParamsPreferences array{
  *     methodKinds?: list<CreatePaymentParamsPreferencesMethodKind>,
  *     capture?: CreatePaymentParamsPreferencesCapture,
- *     card?: CreatePaymentParamsPreferencesCard,
+ *     card?: ConfirmPaymentParamsPreferencesCard,
  *     reuse?: CreatePaymentParamsPreferencesReuse,
  *     channel?: CreatePaymentParamsPreferencesChannel,
  *     configIds?: list<string>,
+ * }
+ * @phpstan-type ConfirmPaymentParamsPreferencesCard array{
+ *     authentication: CreatePaymentParamsPreferencesCardAuthentication,
  * }
  * @phpstan-type ConfirmPaymentParamsPayerIdentity array{
  *     ip_address?: string|null,
@@ -562,6 +567,32 @@ namespace Hsrcpay;
  * @phpstan-type PaymentTimelineEntryDefaultText array{
  *     title: string,
  *     description: string,
+ * }
+ * @phpstan-type CardLookupParams array{
+ *     account_id?: string,
+ *     bin: string,
+ *     payment_id?: string,
+ *     amount?: int,
+ *     currency?: string,
+ *     drivers?: list<BrowserDriver>,
+ * }
+ * @phpstan-type CardLookup array{
+ *     object: 'card_lookup',
+ *     bin: string,
+ *     card: CardLookupCard,
+ *     options: PaymentPreparationOptions,
+ *     payable: bool,
+ *     amount: float|int,
+ *     currency: string,
+ *     payment_id: string|null,
+ * }
+ * @phpstan-type CardLookupCard array{
+ *     brand: string|null,
+ *     network: string|null,
+ *     funding: string,
+ *     origin: PaymentProviderConfigFeeRuleCardOrigin|null,
+ *     issuer: string|null,
+ *     issuer_country: string|null,
  * }
  * @phpstan-type RetrieveChargeParams array{
  *     include_attempt_details?: bool,
@@ -1164,7 +1195,7 @@ namespace Hsrcpay;
  * }
  * @phpstan-type RetrievePaymentProviderParams array{
  *     account_id?: string,
- *     sandbox_mode?: RetrievePaymentProviderParamsSandboxMode,
+ *     sandbox_mode?: BooleanText,
  * }
  * @phpstan-type PaymentProvider array{
  *     object: 'payment_provider',
@@ -1201,7 +1232,7 @@ namespace Hsrcpay;
  * }
  * @phpstan-type ListPaymentProvidersParams array{
  *     account_id?: string,
- *     sandbox_mode?: RetrievePaymentProviderParamsSandboxMode,
+ *     sandbox_mode?: BooleanText,
  *     query?: string,
  *     method_kind?: CreatePaymentParamsPreferencesMethodKind,
  *     method_key?: string,
@@ -1252,7 +1283,7 @@ namespace Hsrcpay;
  *     account_id?: string,
  *     page?: float|int,
  *     limit?: float|int,
- *     include_stats?: string,
+ *     include_stats?: bool,
  * }
  * @phpstan-type CreatePaymentProviderConfigParams array{
  *     account_id: string,
@@ -1349,7 +1380,7 @@ namespace Hsrcpay;
  *     max: float|int,
  * }
  * @phpstan-type RetrieveCustomerParams array{
- *     include_stats?: string,
+ *     include_stats?: bool,
  * }
  * @phpstan-type Customer array{
  *     id: string,
@@ -1411,9 +1442,9 @@ namespace Hsrcpay;
  *     phone?: string,
  *     phone_op?: ListPaymentsParamsCustomerOp,
  *     country?: string,
- *     guest?: string,
- *     has_active_subscription?: string,
- *     include_stats?: string,
+ *     guest?: BooleanText,
+ *     has_active_subscription?: BooleanText,
+ *     include_stats?: bool,
  *     created_from?: string,
  *     created_to?: string,
  *     search?: string,
@@ -1445,14 +1476,10 @@ namespace Hsrcpay;
  *     addresses?: list<CreateCustomerParamsAddress>,
  * }
  * @phpstan-type UpdateCustomerParams array{
- *     name?: string,
+ *     name?: string|null,
  *     email?: string,
- *     phone?: string,
- *     address?: string,
- *     city?: string,
- *     state?: string,
- *     zip?: string,
- *     country?: string,
+ *     phone?: string|null,
+ *     country?: string|null,
  *     metadata?: array<string, mixed>,
  * }
  * @phpstan-type CreateCustomerAddressParams array{
@@ -1507,7 +1534,7 @@ namespace Hsrcpay;
  *     key: string,
  *     group_key: string,
  *     description: string,
- *     amount: mixed,
+ *     amount: int,
  *     currency: Currency,
  *     occurred_at?: string,
  *     source_type?: string|null,
@@ -1608,18 +1635,18 @@ namespace Hsrcpay;
  * }
  * @phpstan-type IssueCustomerCreditParams array{
  *     currency: Currency,
- *     amount: mixed,
+ *     amount: int,
  *     reason: CustomerCreditTransactionReason,
  *     subscription_change_id?: string|null,
  *     metadata?: array<string, mixed>,
  * }
  * @phpstan-type ApplyCustomerCreditParams array{
  *     invoice_id: string,
- *     max_amount?: mixed,
+ *     max_amount?: int,
  * }
  * @phpstan-type AdjustCustomerCreditParams array{
  *     currency: Currency,
- *     amount: mixed,
+ *     amount: int,
  *     reason?: CustomerCreditTransactionReason,
  *     metadata?: array<string, mixed>,
  * }
@@ -1826,7 +1853,7 @@ namespace Hsrcpay;
  *     customer_id?: string,
  *     currency?: Currency,
  *     status?: WalletStatus,
- *     include_archived?: string,
+ *     include_archived?: bool,
  *     page?: float|int,
  *     limit?: float|int,
  * }
@@ -2632,7 +2659,7 @@ namespace Hsrcpay;
  *     account_id: string,
  * }
  * @phpstan-type UpdateCheckoutAmountParams array{
- *     amount: mixed,
+ *     amount: int,
  * }
  * @phpstan-type PrepareCheckoutParamsPayer array{
  *     name?: string,
@@ -2716,10 +2743,10 @@ namespace Hsrcpay;
  *     name: string,
  *     currency: Currency,
  *     amount_mode: CheckoutSessionAmountMode,
- *     fixed_amount?: mixed,
- *     customer_input_min?: mixed,
- *     customer_input_max?: mixed,
- *     customer_input_preset?: mixed,
+ *     fixed_amount?: string,
+ *     customer_input_min?: string,
+ *     customer_input_max?: string,
+ *     customer_input_preset?: string,
  *     collect_address?: CheckoutSessionCollectAddress,
  *     collect_phone?: bool,
  *     after_completion_type?: CheckoutSessionAfterCompletionType,
@@ -2733,10 +2760,10 @@ namespace Hsrcpay;
  *     status?: UpdatePaymentLinkParamsStatus,
  *     currency?: Currency,
  *     amount_mode?: CheckoutSessionAmountMode,
- *     fixed_amount?: mixed,
- *     customer_input_min?: mixed,
- *     customer_input_max?: mixed,
- *     customer_input_preset?: mixed,
+ *     fixed_amount?: string,
+ *     customer_input_min?: string|null,
+ *     customer_input_max?: string|null,
+ *     customer_input_preset?: string,
  *     collect_address?: CheckoutSessionCollectAddress,
  *     after_completion_type?: CheckoutSessionAfterCompletionType,
  *     after_completion_url?: string|null,
@@ -2850,7 +2877,7 @@ namespace Hsrcpay;
  *     items: list<CreateSubscriptionParamsItem>,
  *     metadata?: array<string, mixed>,
  *     trial_period_days?: int|null,
- *     billing_cycle_anchor?: mixed,
+ *     billing_cycle_anchor?: string|null,
  *     collection_behavior?: PendingInvoiceItemInvoiceResultCollectionBehavior|null,
  *     days_until_due?: int|null,
  * }
@@ -3007,14 +3034,14 @@ namespace Hsrcpay;
  *     description: string,
  *     quantity?: float|int|null,
  *     quantity_decimal?: mixed,
- *     unit_amount?: mixed,
- *     amount: mixed,
+ *     unit_amount?: int|null,
+ *     amount: int,
  *     currency: Currency,
  *     subscription_id?: string|null,
  *     subscription_item_id?: string|null,
  *     price_id?: string|null,
- *     period_start?: mixed,
- *     period_end?: mixed,
+ *     period_start?: string|null,
+ *     period_end?: string|null,
  *     meter_id?: string|null,
  *     usage_quantity?: mixed,
  *     usage_period_start?: mixed,
@@ -3069,14 +3096,14 @@ namespace Hsrcpay;
  *     description?: string,
  *     quantity?: float|int|null,
  *     quantity_decimal?: mixed,
- *     unit_amount?: mixed,
- *     amount?: mixed,
+ *     unit_amount?: int|null,
+ *     amount?: int,
  *     currency?: Currency,
  *     subscription_id?: string|null,
  *     subscription_item_id?: string|null,
  *     price_id?: string|null,
- *     period_start?: mixed,
- *     period_end?: mixed,
+ *     period_start?: string|null,
+ *     period_end?: string|null,
  *     meter_id?: string|null,
  *     usage_quantity?: mixed,
  *     usage_period_start?: mixed,
@@ -3090,14 +3117,14 @@ namespace Hsrcpay;
  *     type: PendingInvoiceItemInvoiceResultLineType,
  *     description: string,
  *     quantity?: float|int,
- *     unit_amount?: mixed,
- *     amount: mixed,
+ *     unit_amount?: int|null,
+ *     amount: int,
  *     currency: Currency,
  *     subscription_id?: string|null,
  *     subscription_item_id?: string|null,
  *     price_id?: string|null,
- *     period_start?: mixed,
- *     period_end?: mixed,
+ *     period_start?: string|null,
+ *     period_end?: string|null,
  *     metadata?: array<string, mixed>,
  * }
  * @phpstan-type RetrieveBillingSettingsParams array{
@@ -3324,12 +3351,65 @@ namespace Hsrcpay;
  *     created_at: string,
  *     updated_at: string,
  *     object: 'account',
+ *     requirements_status: AccountRequirementsStatus,
+ *     requirements: list<AccountRequirement>,
+ *     partner_suspension: AccountPartnerSuspension|null,
+ * }
+ * @phpstan-type AccountRequirement array{
+ *     object: 'account_requirement',
+ *     id: string,
+ *     account_id: string,
+ *     kind: string,
+ *     kyc: bool,
+ *     subject: AccountRequirementSubject,
+ *     asks: list<string>,
+ *     effects: list<AccountRequirementEffect>,
+ *     notice: bool,
+ *     note: string|null,
+ *     status: string,
+ *     decision_note: string|null,
+ *     next_effect_at: string|null,
+ *     submitted_at: string|null,
+ *     decided_at: string|null,
+ *     created_at: string,
+ *     updated_at: string,
+ * }
+ * @phpstan-type AccountRequirementSubject array{
+ *     type: string,
+ *     id: string,
+ * }
+ * @phpstan-type AccountRequirementEffect array{
+ *     id: string,
+ *     stop: string,
+ *     when: array<string, string>|null,
+ *     from: mixed,
+ *     in_force: bool,
+ * }
+ * @phpstan-type AccountPartnerSuspension array{
+ *     partner_id: string,
+ *     level: AccountPartnerSuspensionLevel,
+ *     reason: string,
+ *     at: string,
  * }
  * @phpstan-type UpdateAccountParams array{
  *     name?: string,
  *     country?: AccountCountry,
  *     timezone?: UpdateAccountParamsTimezone,
  *     metadata?: array<string, mixed>,
+ * }
+ * @phpstan-type AccountUpdateResult array{
+ *     id: string,
+ *     workspace_id: string|null,
+ *     name: string,
+ *     country: AccountCountry,
+ *     timezone: string,
+ *     prod_account_id: string|null,
+ *     deleted: bool,
+ *     metadata: array<string, mixed>,
+ *     platform_billing_currency: string,
+ *     created_at: string,
+ *     updated_at: string,
+ *     object: 'account',
  * }
  * @phpstan-type AccountSettings array{
  *     object: 'account_settings',
@@ -3611,6 +3691,55 @@ namespace Hsrcpay;
  * @phpstan-type ResetCheckoutConfigurationParams array{
  *     account_id?: string,
  * }
+ * @phpstan-type AccountRequirementRetrieveResult array{
+ *     object: 'account_requirement',
+ *     id: string,
+ *     account_id: string,
+ *     kind: string,
+ *     kyc: bool,
+ *     subject: AccountRequirementSubject,
+ *     asks: list<string>,
+ *     effects: list<AccountRequirementEffect>,
+ *     notice: bool,
+ *     note: string|null,
+ *     status: string,
+ *     decision_note: string|null,
+ *     next_effect_at: string|null,
+ *     submitted_at: string|null,
+ *     decided_at: string|null,
+ *     created_at: string,
+ *     updated_at: string,
+ *     can_submit: bool,
+ *     documents: list<AccountRequirementRetrieveResultDocument>,
+ * }
+ * @phpstan-type AccountRequirementRetrieveResultDocument array{
+ *     id: string,
+ *     ask: string,
+ *     name: string,
+ *     content_type: string,
+ *     size_bytes: int,
+ *     created_at: string,
+ * }
+ * @phpstan-type AccountRequirementListResult array{
+ *     object: 'account_requirement',
+ *     id: string,
+ *     account_id: string,
+ *     kind: string,
+ *     kyc: bool,
+ *     subject: AccountRequirementSubject,
+ *     asks: list<string>,
+ *     effects: list<AccountRequirementEffect>,
+ *     notice: bool,
+ *     note: string|null,
+ *     status: string,
+ *     decision_note: string|null,
+ *     next_effect_at: string|null,
+ *     submitted_at: string|null,
+ *     decided_at: string|null,
+ *     created_at: string,
+ *     updated_at: string,
+ *     can_submit: bool,
+ * }
  * @phpstan-type WebhookData array{
  *     object: 'webhook',
  *     id: string,
@@ -3628,7 +3757,7 @@ namespace Hsrcpay;
  * }
  * @phpstan-type ListWebhooksParams array{
  *     account_id?: string,
- *     include_stats?: string,
+ *     include_stats?: bool,
  * }
  * @phpstan-type CreateWebhookParams array{
  *     account_id?: string,

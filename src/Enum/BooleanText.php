@@ -10,7 +10,7 @@ namespace Hsrcpay\Enum;
 /**
  * Same as `account_id`: `true` sandbox providers only, `false` production only. Not with `account_id`.
  */
-final class RetrievePaymentProviderParamsSandboxMode
+final class BooleanText
 {
     public const TRUE = 'true';
     public const FALSE = 'false';
