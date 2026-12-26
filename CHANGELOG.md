@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.0.0](https://github.com/hsrcpay/php-sdk/compare/v2.0.0...v3.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* (1) amounts on checkoutSessions->updateAmount, customer credits, pending invoice items and invoice lines are integers in minor units, not text; (2) payment link amounts are strings of digits, such as "2900"; (3) include_stats and include_archived are booleans; (4) guest and has_active_subscription take only "true" or "false"; (5) a query flag set to false is sent as false, leave it out to send nothing; (6) address, city, state and zip are gone from customers->update, use customers->addresses; (7) billing_cycle_anchor, period_start and period_end are ISO 8601 text with Z or a UTC offset; (8) preferences.card has its own type on payments->confirm, with a required authentication; (9) the enum class RetrievePaymentProviderParamsSandboxMode is now BooleanText; (10) account->update returns AccountUpdateResult, without the requirement fields.
+
+### Features
+
+* follow the current API, with account requirements and card lookup ([#13](https://github.com/hsrcpay/php-sdk/issues/13)) ([7780623](https://github.com/hsrcpay/php-sdk/commit/7780623bc5a6d9bc65da68363b1edbcaf61208f7))
+* regenerate from the HSRCPay API 2026-12-19 ([3d7cfc9](https://github.com/hsrcpay/php-sdk/commit/3d7cfc975ffd8cb51bc74323c58bb1bdb2d60af3))
+* regenerate from the HSRCPay API 2026-12-19 ([a31b299](https://github.com/hsrcpay/php-sdk/commit/a31b299029b211d57f4fb7c5e50788b7b0c933dd))
+
 ## [2.0.0](https://github.com/hsrcpay/php-sdk/compare/v1.1.0...v2.0.0) (2026-12-22)
 
 
