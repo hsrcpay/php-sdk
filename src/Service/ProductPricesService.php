@@ -148,7 +148,7 @@ final class ProductPricesService
     }
 
     /**
-     * System actor only. Only unreferenced, non-default prices can be deleted; archive the rest.
+     * Only unreferenced, non-default prices can be deleted; archive the rest.
      *
      * `DELETE /v1/products/{id}/prices/{price_id}`
      *

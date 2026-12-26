@@ -16,6 +16,7 @@ use Hsrcpay\Types;
  * The `account` API.
  *
  * @phpstan-import-type Account from Types
+ * @phpstan-import-type AccountUpdateResult from Types
  * @phpstan-import-type UpdateAccountParams from Types
  */
 final class AccountService
@@ -40,6 +41,11 @@ final class AccountService
      */
     public readonly CheckoutConfigurationsService $checkoutConfiguration;
 
+    /**
+     * The `account.requirements` API.
+     */
+    public readonly AccountRequirementsService $requirements;
+
     /** @internal */
     public function __construct(private readonly HttpClient $http)
     {
@@ -47,6 +53,7 @@ final class AccountService
         $this->activity = new AccountActivityService($http);
         $this->branding = new AccountBrandingService($http);
         $this->checkoutConfiguration = new CheckoutConfigurationsService($http);
+        $this->requirements = new AccountRequirementsService($http);
     }
 
     /**
@@ -71,7 +78,7 @@ final class AccountService
      * `PUT /v1/accounts/{id}`
      *
      * @param UpdateAccountParams $params
-     * @return Account
+     * @return AccountUpdateResult
      * @throws \Hsrcpay\Exception\HsrcpayException
      */
     public function update(string $accountId, array $params = [], ?RequestOptions $options = null): array
@@ -84,7 +91,7 @@ final class AccountService
             label: 'account.update params',
             emptyBody: true,
         );
-        /** @var Account $data */
+        /** @var AccountUpdateResult $data */
         $data = $this->http->data($request, $options);
         return $data;
     }

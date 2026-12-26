@@ -12,7 +12,7 @@ namespace Hsrcpay\Internal;
  *
  * @internal
  *
- * @phpstan-type FieldSpec array{type: list<mixed>, required?: bool, nullable?: bool, min_length?: int, max_length?: int, minimum?: float|int, maximum?: float|int, exclusive_minimum?: bool, min_items?: int, max_items?: int, pattern?: string}
+ * @phpstan-type FieldSpec array{type: list<mixed>, required?: bool, nullable?: bool, min_length?: int, max_length?: int, minimum?: float|int, maximum?: float|int, exclusive_minimum?: bool, min_items?: int, max_items?: int, pattern?: string, regex?: string}
  */
 final class Schemas
 {
@@ -118,9 +118,9 @@ final class Schemas
             'fields' => [
                 'name' => ['type' => ['string'], 'required' => true],
                 'pan' => ['type' => ['string'], 'required' => true],
-                'month' => ['type' => ['string'], 'required' => true, 'pattern' => '^(0?[1-9]|1[0-2])$'],
-                'year' => ['type' => ['string'], 'required' => true, 'pattern' => '^(\\d{2}|\\d{4})$'],
-                'cvv' => ['type' => ['string'], 'pattern' => '^(\\d{3,4})?$'],
+                'month' => ['type' => ['string'], 'required' => true, 'pattern' => '^(0?[1-9]|1[0-2])$', 'regex' => '^(0?[1-9]|1[0-2])\\z'],
+                'year' => ['type' => ['string'], 'required' => true, 'pattern' => '^(\\d{2}|\\d{4})$', 'regex' => '^([0-9]{2}|[0-9]{4})\\z'],
+                'cvv' => ['type' => ['string'], 'pattern' => '^(\\d{3,4})?$', 'regex' => '^([0-9]{3,4})?\\z'],
             ],
         ],
         'ConfirmPaymentParamsPaymentMethod1Data2' => [
@@ -158,10 +158,16 @@ final class Schemas
             'fields' => [
                 'methodKinds' => ['type' => ['array', ['enum', ['card', 'wallet', 'bank_debit', 'bank_transfer', 'crypto']]], 'min_items' => 1],
                 'capture' => ['type' => ['enum', ['automatic', 'manual']]],
-                'card' => ['type' => ['model', 'CreatePaymentParamsPreferencesCard']],
+                'card' => ['type' => ['model', 'ConfirmPaymentParamsPreferencesCard']],
                 'reuse' => ['type' => ['enum', ['customer_initiated', 'merchant_initiated']]],
                 'channel' => ['type' => ['enum', ['web', 'mobile_app']]],
                 'configIds' => ['type' => ['array', ['string']], 'min_items' => 1],
+            ],
+        ],
+        'ConfirmPaymentParamsPreferencesCard' => [
+            'open' => false,
+            'fields' => [
+                'authentication' => ['type' => ['enum', ['required', 'automatic', 'off']], 'required' => true],
             ],
         ],
         'ConfirmPaymentParamsPayerIdentity' => [
@@ -242,6 +248,17 @@ final class Schemas
             'fields' => [
                 'limit' => ['type' => ['integer'], 'minimum' => 1.0, 'maximum' => 100.0],
                 'starting_after' => ['type' => ['string']],
+            ],
+        ],
+        'CardLookupParams' => [
+            'open' => false,
+            'fields' => [
+                'account_id' => ['type' => ['string']],
+                'bin' => ['type' => ['string'], 'required' => true, 'pattern' => '^\\d{6,8}$', 'regex' => '^[0-9]{6,8}\\z'],
+                'payment_id' => ['type' => ['string']],
+                'amount' => ['type' => ['integer'], 'minimum' => 0.0, 'maximum' => 9007199254740991.0, 'exclusive_minimum' => true],
+                'currency' => ['type' => ['string'], 'min_length' => 3, 'max_length' => 3],
+                'drivers' => ['type' => ['array', ['enum', ['stripe', 'razorpay', 'felix']]], 'max_items' => 8],
             ],
         ],
         'RetrieveChargeParams' => [
@@ -591,7 +608,7 @@ final class Schemas
                 'account_id' => ['type' => ['string']],
                 'page' => ['type' => ['number'], 'minimum' => 0.0, 'exclusive_minimum' => true],
                 'limit' => ['type' => ['number'], 'minimum' => 0.0, 'exclusive_minimum' => true],
-                'include_stats' => ['type' => ['string']],
+                'include_stats' => ['type' => ['boolean']],
             ],
         ],
         'CreatePaymentProviderConfigParams' => [
@@ -651,7 +668,7 @@ final class Schemas
         'RetrieveCustomerParams' => [
             'open' => false,
             'fields' => [
-                'include_stats' => ['type' => ['string']],
+                'include_stats' => ['type' => ['boolean']],
             ],
         ],
         'ListCustomersParams' => [
@@ -668,9 +685,9 @@ final class Schemas
                 'phone' => ['type' => ['string'], 'max_length' => 200],
                 'phone_op' => ['type' => ['enum', ['contains', 'equals', 'not_equals', 'starts_with']]],
                 'country' => ['type' => ['string']],
-                'guest' => ['type' => ['string']],
-                'has_active_subscription' => ['type' => ['string']],
-                'include_stats' => ['type' => ['string']],
+                'guest' => ['type' => ['enum', ['true', 'false']]],
+                'has_active_subscription' => ['type' => ['enum', ['true', 'false']]],
+                'include_stats' => ['type' => ['boolean']],
                 'created_from' => ['type' => ['string']],
                 'created_to' => ['type' => ['string']],
                 'search' => ['type' => ['string'], 'max_length' => 200],
@@ -698,7 +715,7 @@ final class Schemas
             'fields' => [
                 'account_id' => ['type' => ['string']],
                 'name' => ['type' => ['string'], 'required' => true],
-                'email' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$'],
+                'email' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$', 'regex' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+\\-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}\\z'],
                 'data' => ['type' => ['map', ['any']]],
                 'phone' => ['type' => ['string'], 'nullable' => true],
                 'country' => ['type' => ['string'], 'nullable' => true],
@@ -711,14 +728,10 @@ final class Schemas
         'UpdateCustomerParams' => [
             'open' => false,
             'fields' => [
-                'name' => ['type' => ['string']],
-                'email' => ['type' => ['string'], 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$'],
-                'phone' => ['type' => ['string']],
-                'address' => ['type' => ['string']],
-                'city' => ['type' => ['string']],
-                'state' => ['type' => ['string']],
-                'zip' => ['type' => ['string']],
-                'country' => ['type' => ['string']],
+                'name' => ['type' => ['string'], 'nullable' => true],
+                'email' => ['type' => ['string'], 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$', 'regex' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+\\-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}\\z'],
+                'phone' => ['type' => ['string'], 'nullable' => true],
+                'country' => ['type' => ['string'], 'nullable' => true],
                 'metadata' => ['type' => ['map', ['any']]],
             ],
         ],
@@ -764,7 +777,7 @@ final class Schemas
                 'key' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 255],
                 'group_key' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 255],
                 'description' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 500],
-                'amount' => ['type' => ['any'], 'required' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
                 'occurred_at' => ['type' => ['string']],
                 'source_type' => ['type' => ['string'], 'nullable' => true, 'min_length' => 1, 'max_length' => 100],
@@ -797,7 +810,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
-                'amount' => ['type' => ['any'], 'required' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
                 'reason' => ['type' => ['enum', ['PRORATION_DOWNGRADE', 'PRORATION_CANCELLATION', 'MANUAL', 'INVOICE_APPLY', 'PENDING_INVOICE_ITEMS', 'WALLET_TRANSFER']], 'required' => true],
                 'subscription_change_id' => ['type' => ['string'], 'nullable' => true],
                 'metadata' => ['type' => ['map', ['any']]],
@@ -807,14 +820,14 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'invoice_id' => ['type' => ['string'], 'required' => true],
-                'max_amount' => ['type' => ['any']],
+                'max_amount' => ['type' => ['integer']],
             ],
         ],
         'AdjustCustomerCreditParams' => [
             'open' => false,
             'fields' => [
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
-                'amount' => ['type' => ['any'], 'required' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
                 'reason' => ['type' => ['enum', ['PRORATION_DOWNGRADE', 'PRORATION_CANCELLATION', 'MANUAL', 'INVOICE_APPLY', 'PENDING_INVOICE_ITEMS', 'WALLET_TRANSFER']]],
                 'metadata' => ['type' => ['map', ['any']]],
             ],
@@ -928,7 +941,7 @@ final class Schemas
                 'feature' => ['type' => ['string'], 'required' => true, 'min_length' => 1],
                 'amount' => ['type' => ['string'], 'required' => true, 'min_length' => 1],
                 'reason' => ['type' => ['string'], 'required' => true, 'min_length' => 3, 'max_length' => 500],
-                'idempotency_key' => ['type' => ['string'], 'required' => true, 'pattern' => '^[A-Za-z0-9_-]{1,64}$'],
+                'idempotency_key' => ['type' => ['string'], 'required' => true, 'pattern' => '^[A-Za-z0-9_-]{1,64}$', 'regex' => '^[A-Za-z0-9_\\-]{1,64}\\z'],
             ],
         ],
         'ListWalletsParams' => [
@@ -938,7 +951,7 @@ final class Schemas
                 'customer_id' => ['type' => ['string']],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']]],
                 'status' => ['type' => ['enum', ['active', 'frozen', 'archived']]],
-                'include_archived' => ['type' => ['string']],
+                'include_archived' => ['type' => ['boolean']],
                 'page' => ['type' => ['number'], 'minimum' => 0.0, 'exclusive_minimum' => true],
                 'limit' => ['type' => ['number'], 'minimum' => 0.0, 'exclusive_minimum' => true],
             ],
@@ -1355,14 +1368,14 @@ final class Schemas
         'UpdateCheckoutAmountParams' => [
             'open' => false,
             'fields' => [
-                'amount' => ['type' => ['any'], 'required' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
             ],
         ],
         'PrepareCheckoutParamsPayer' => [
             'open' => false,
             'fields' => [
                 'name' => ['type' => ['string']],
-                'email' => ['type' => ['string'], 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$'],
+                'email' => ['type' => ['string'], 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$', 'regex' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+\\-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}\\z'],
                 'phone' => ['type' => ['string']],
                 'locale' => ['type' => ['string']],
                 'billing_address' => ['type' => ['map', ['any']], 'nullable' => true],
@@ -1401,10 +1414,10 @@ final class Schemas
                 'name' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 255],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
                 'amount_mode' => ['type' => ['enum', ['FIXED', 'CUSTOMER_INPUT', 'LINE_ITEMS']], 'required' => true],
-                'fixed_amount' => ['type' => ['any']],
-                'customer_input_min' => ['type' => ['any']],
-                'customer_input_max' => ['type' => ['any']],
-                'customer_input_preset' => ['type' => ['any']],
+                'fixed_amount' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_min' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_max' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_preset' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
                 'collect_address' => ['type' => ['enum', ['NONE', 'BILLING', 'BOTH']]],
                 'collect_phone' => ['type' => ['boolean']],
                 'after_completion_type' => ['type' => ['enum', ['HOSTED_PAGE', 'MESSAGE', 'REDIRECT']]],
@@ -1421,10 +1434,10 @@ final class Schemas
                 'status' => ['type' => ['enum', ['ACTIVE', 'INACTIVE', 'ARCHIVED']]],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']]],
                 'amount_mode' => ['type' => ['enum', ['FIXED', 'CUSTOMER_INPUT', 'LINE_ITEMS']]],
-                'fixed_amount' => ['type' => ['any']],
-                'customer_input_min' => ['type' => ['any']],
-                'customer_input_max' => ['type' => ['any']],
-                'customer_input_preset' => ['type' => ['any']],
+                'fixed_amount' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_min' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_max' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
+                'customer_input_preset' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
                 'collect_address' => ['type' => ['enum', ['NONE', 'BILLING', 'BOTH']]],
                 'after_completion_type' => ['type' => ['enum', ['HOSTED_PAGE', 'MESSAGE', 'REDIRECT']]],
                 'after_completion_url' => ['type' => ['string'], 'nullable' => true],
@@ -1469,7 +1482,7 @@ final class Schemas
                 'items' => ['type' => ['array', ['model', 'CreateSubscriptionParamsItem']], 'required' => true, 'min_items' => 1, 'max_items' => 20],
                 'metadata' => ['type' => ['map', ['any']]],
                 'trial_period_days' => ['type' => ['integer'], 'nullable' => true, 'minimum' => 0.0, 'maximum' => 730.0, 'exclusive_minimum' => true],
-                'billing_cycle_anchor' => ['type' => ['any'], 'nullable' => true],
+                'billing_cycle_anchor' => ['type' => ['string'], 'nullable' => true],
                 'collection_behavior' => ['type' => ['enum', ['auto_charge', 'email', 'manual']], 'nullable' => true],
                 'days_until_due' => ['type' => ['integer'], 'nullable' => true, 'minimum' => 0.0, 'maximum' => 365.0],
             ],
@@ -1508,7 +1521,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'account_id' => ['type' => ['string']],
-                'trial_end_at' => ['type' => ['string'], 'required' => true, 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$'],
+                'trial_end_at' => ['type' => ['string'], 'required' => true, 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|([+\\-](?:[01][0-9]|2[0-3]):[0-5][0-9])))\\z'],
             ],
         ],
         'RetryPaymentSubscriptionParams' => [
@@ -1577,14 +1590,14 @@ final class Schemas
                 'description' => ['type' => ['string'], 'required' => true],
                 'quantity' => ['type' => ['number'], 'nullable' => true],
                 'quantity_decimal' => ['type' => ['any'], 'nullable' => true],
-                'unit_amount' => ['type' => ['any'], 'nullable' => true],
-                'amount' => ['type' => ['any'], 'required' => true],
+                'unit_amount' => ['type' => ['integer'], 'nullable' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
                 'subscription_id' => ['type' => ['string'], 'nullable' => true],
                 'subscription_item_id' => ['type' => ['string'], 'nullable' => true],
                 'price_id' => ['type' => ['string'], 'nullable' => true],
-                'period_start' => ['type' => ['any'], 'nullable' => true],
-                'period_end' => ['type' => ['any'], 'nullable' => true],
+                'period_start' => ['type' => ['string'], 'nullable' => true],
+                'period_end' => ['type' => ['string'], 'nullable' => true],
                 'meter_id' => ['type' => ['string'], 'nullable' => true],
                 'usage_quantity' => ['type' => ['any'], 'nullable' => true],
                 'usage_period_start' => ['type' => ['any'], 'nullable' => true],
@@ -1641,14 +1654,14 @@ final class Schemas
                 'description' => ['type' => ['string']],
                 'quantity' => ['type' => ['number'], 'nullable' => true],
                 'quantity_decimal' => ['type' => ['any'], 'nullable' => true],
-                'unit_amount' => ['type' => ['any'], 'nullable' => true],
-                'amount' => ['type' => ['any']],
+                'unit_amount' => ['type' => ['integer'], 'nullable' => true],
+                'amount' => ['type' => ['integer']],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']]],
                 'subscription_id' => ['type' => ['string'], 'nullable' => true],
                 'subscription_item_id' => ['type' => ['string'], 'nullable' => true],
                 'price_id' => ['type' => ['string'], 'nullable' => true],
-                'period_start' => ['type' => ['any'], 'nullable' => true],
-                'period_end' => ['type' => ['any'], 'nullable' => true],
+                'period_start' => ['type' => ['string'], 'nullable' => true],
+                'period_end' => ['type' => ['string'], 'nullable' => true],
                 'meter_id' => ['type' => ['string'], 'nullable' => true],
                 'usage_quantity' => ['type' => ['any'], 'nullable' => true],
                 'usage_period_start' => ['type' => ['any'], 'nullable' => true],
@@ -1668,14 +1681,14 @@ final class Schemas
                 'type' => ['type' => ['enum', ['subscription', 'proration_credit', 'proration_debit', 'custom', 'discount', 'tax', 'credit', 'usage', 'overage', 'pending_invoice_items']], 'required' => true],
                 'description' => ['type' => ['string'], 'required' => true],
                 'quantity' => ['type' => ['number']],
-                'unit_amount' => ['type' => ['any'], 'nullable' => true],
-                'amount' => ['type' => ['any'], 'required' => true],
+                'unit_amount' => ['type' => ['integer'], 'nullable' => true],
+                'amount' => ['type' => ['integer'], 'required' => true],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']], 'required' => true],
                 'subscription_id' => ['type' => ['string'], 'nullable' => true],
                 'subscription_item_id' => ['type' => ['string'], 'nullable' => true],
                 'price_id' => ['type' => ['string'], 'nullable' => true],
-                'period_start' => ['type' => ['any'], 'nullable' => true],
-                'period_end' => ['type' => ['any'], 'nullable' => true],
+                'period_start' => ['type' => ['string'], 'nullable' => true],
+                'period_end' => ['type' => ['string'], 'nullable' => true],
                 'metadata' => ['type' => ['map', ['any']]],
             ],
         ],
@@ -1723,7 +1736,7 @@ final class Schemas
         'UpdateBillingSettingsParamsInvoice' => [
             'open' => false,
             'fields' => [
-                'number_prefix' => ['type' => ['string'], 'pattern' => '^[A-Z0-9][A-Z0-9-]{0,11}$'],
+                'number_prefix' => ['type' => ['string'], 'pattern' => '^[A-Z0-9][A-Z0-9-]{0,11}$', 'regex' => '^[A-Z0-9][A-Z0-9\\-]{0,11}\\z'],
             ],
         ],
         'UpdateBillingSettingsParamsCustomerEmails' => [
@@ -1772,7 +1785,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'account_id' => ['type' => ['string']],
-                'lookup_key' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 128, 'pattern' => '^[a-z0-9][a-z0-9_.-]*$'],
+                'lookup_key' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 128, 'pattern' => '^[a-z0-9][a-z0-9_.-]*$', 'regex' => '^[a-z0-9][a-z0-9_.\\-]*\\z'],
                 'name' => ['type' => ['string'], 'required' => true, 'min_length' => 1],
                 'description' => ['type' => ['string'], 'nullable' => true],
                 'type' => ['type' => ['enum', ['boolean', 'config', 'capacity', 'metered', 'rate', 'credit']], 'required' => true],
@@ -1834,7 +1847,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'account_id' => ['type' => ['string']],
-                'event_name' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 128, 'pattern' => '^[a-z0-9][a-z0-9_.-]*$'],
+                'event_name' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 128, 'pattern' => '^[a-z0-9][a-z0-9_.-]*$', 'regex' => '^[a-z0-9][a-z0-9_.\\-]*\\z'],
                 'display_name' => ['type' => ['string'], 'required' => true, 'min_length' => 1],
                 'aggregation' => ['type' => ['enum', ['sum', 'count', 'last', 'max']], 'required' => true],
                 'value_key' => ['type' => ['string'], 'min_length' => 1, 'max_length' => 128],
@@ -1917,9 +1930,9 @@ final class Schemas
                 'action' => ['type' => ['string'], 'min_length' => 1],
                 'resource_type' => ['type' => ['string'], 'min_length' => 1],
                 'resource_id' => ['type' => ['string'], 'min_length' => 1],
-                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$'],
-                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$'],
-                'starting_after' => ['type' => ['string'], 'pattern' => '^\\d+$'],
+                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|([+\\-](?:[01][0-9]|2[0-3]):[0-5][0-9])))\\z'],
+                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|([+\\-](?:[01][0-9]|2[0-3]):[0-5][0-9])))\\z'],
+                'starting_after' => ['type' => ['string'], 'pattern' => '^\\d+$', 'regex' => '^[0-9]+\\z'],
                 'limit' => ['type' => ['integer'], 'minimum' => 1.0, 'maximum' => 100.0],
                 'actor_type' => ['type' => ['array', ['enum', ['USER', 'API_KEY', 'PUBLISHABLE_KEY', 'PARTNER', 'OPERATOR', 'SYSTEM', 'CUSTOMER', 'PUBLIC', 'INSTALLATION']]], 'min_items' => 1, 'max_items' => 9],
                 'actor_id' => ['type' => ['string'], 'min_length' => 1, 'max_length' => 200],
@@ -1948,10 +1961,10 @@ final class Schemas
                 'logo_placement' => ['type' => ['enum', ['header', 'summary']]],
                 'logo_size' => ['type' => ['enum', ['sm', 'md', 'lg']]],
                 'show_display_name' => ['type' => ['boolean']],
-                'color_primary' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$'],
-                'color_accent' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$'],
-                'color_background' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$'],
-                'color_text' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$'],
+                'color_primary' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$', 'regex' => '^#[0-9a-f]{6}\\z'],
+                'color_accent' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$', 'regex' => '^#[0-9a-f]{6}\\z'],
+                'color_background' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$', 'regex' => '^#[0-9a-f]{6}\\z'],
+                'color_text' => ['type' => ['string'], 'nullable' => true, 'pattern' => '^#[0-9a-f]{6}$', 'regex' => '^#[0-9a-f]{6}\\z'],
                 'theme' => ['type' => ['enum', ['light', 'dark', 'auto']], 'nullable' => true],
                 'border_radius' => ['type' => ['integer'], 'nullable' => true, 'minimum' => 0.0, 'maximum' => 24.0],
                 'font_family' => ['type' => ['enum', ['system', 'inter', 'roboto', 'open_sans', 'lato', 'poppins', 'ibm_plex_sans', 'source_sans_3']], 'nullable' => true],
@@ -1985,7 +1998,7 @@ final class Schemas
         'CheckoutConfigurationPatchParamsCustomField' => [
             'open' => false,
             'fields' => [
-                'key' => ['type' => ['string'], 'required' => true, 'pattern' => '^[a-z][a-z0-9_]{0,39}$'],
+                'key' => ['type' => ['string'], 'required' => true, 'pattern' => '^[a-z][a-z0-9_]{0,39}$', 'regex' => '^[a-z][a-z0-9_]{0,39}\\z'],
                 'label' => ['type' => ['string'], 'required' => true, 'min_length' => 1, 'max_length' => 60],
                 'type' => ['type' => ['enum', ['text', 'number', 'dropdown']], 'required' => true],
                 'required' => ['type' => ['boolean'], 'required' => true],
@@ -2059,7 +2072,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'show' => ['type' => ['boolean']],
-                'email' => ['type' => ['string'], 'nullable' => true, 'max_length' => 254, 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$'],
+                'email' => ['type' => ['string'], 'nullable' => true, 'max_length' => 254, 'pattern' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$', 'regex' => '^(?:[A-Za-z0-9_\'+\\-]+\\.)*[A-Za-z0-9_\'+\\-]*[A-Za-z0-9_+\\-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}\\z'],
                 'url' => ['type' => ['string'], 'nullable' => true, 'max_length' => 2048],
                 'phone' => ['type' => ['string'], 'nullable' => true, 'min_length' => 1, 'max_length' => 32],
             ],
@@ -2094,7 +2107,7 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'account_id' => ['type' => ['string']],
-                'include_stats' => ['type' => ['string']],
+                'include_stats' => ['type' => ['boolean']],
             ],
         ],
         'CreateWebhookParams' => [
@@ -2126,8 +2139,8 @@ final class Schemas
             'open' => false,
             'fields' => [
                 'account_id' => ['type' => ['string']],
-                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$'],
-                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$'],
+                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))\\z'],
+                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))\\z'],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']]],
             ],
         ],
@@ -2136,8 +2149,8 @@ final class Schemas
             'fields' => [
                 'account_id' => ['type' => ['string']],
                 'type' => ['type' => ['enum', ['payments', 'refunds', 'disputes']], 'required' => true],
-                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$'],
-                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$'],
+                'from' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))\\z'],
+                'to' => ['type' => ['string'], 'pattern' => '^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$', 'regex' => '^(?:(?:[0-9][0-9][2468][048]|[0-9][0-9][13579][26]|[0-9][0-9]0[48]|[02468][048]00|[13579][26]00)-02-29|[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|(?:02)-(?:0[1-9]|1[0-9]|2[0-8])))\\z'],
                 'currency' => ['type' => ['enum', ['USD', 'TRY', 'EUR', 'GBP', 'JPY', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CAD', 'MXN', 'BRL', 'RUB']]],
             ],
         ],

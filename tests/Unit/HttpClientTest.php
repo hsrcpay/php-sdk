@@ -36,7 +36,7 @@ final class HttpClientTest extends TestCase
         self::assertSame('hsrcpay-php/'.HttpClient::VERSION, $request->getHeaderLine('User-Agent'));
         self::assertSame(HttpClient::API_VERSION, $request->getHeaderLine('Hsrcpay-Version'));
         self::assertFalse($request->hasHeader('Idempotency-Key'));
-        self::assertSame('https://api.test/v1/payments/%20pay%2F1%20?include_events=true', (string) $request->getUri());
+        self::assertSame('https://api.test/v1/payments/%20pay%2F1%20?include_charges=false&include_events=true', (string) $request->getUri());
     }
 
     /**

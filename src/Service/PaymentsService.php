@@ -18,6 +18,8 @@ use Hsrcpay\Types;
  *
  * @phpstan-import-type ApplyWalletPaymentParams from Types
  * @phpstan-import-type AvailablePaymentMethods from Types
+ * @phpstan-import-type CardLookup from Types
+ * @phpstan-import-type CardLookupParams from Types
  * @phpstan-import-type ConfirmPaymentParams from Types
  * @phpstan-import-type ContinuePaymentParams from Types
  * @phpstan-import-type CreatePaymentParams from Types
@@ -361,6 +363,32 @@ final class PaymentsService
             queryFields: ['limit', 'starting_after'],
         );
         /** @var PaymentTimeline $data */
+        $data = $this->http->data($request, $options);
+        return $data;
+    }
+
+    /**
+     * Card facts of a BIN (brand, network, funding, issuer, domestic or international) and the installment counts a route can pay with it for an amount, before the card is entered in full. Nothing is stored and no card data is sent. A hint only: prepare and confirm decide again on the full card, so an installment count missing there is refused.
+     *
+     * `POST /v1/payments/card_lookup`
+     *
+     * @param CardLookupParams $params
+     * @return CardLookup
+     * @throws \Hsrcpay\Exception\HsrcpayException
+     */
+    public function lookupCard(array $params, ?RequestOptions $options = null): array
+    {
+        $request = Request::prepare(
+            'POST',
+            '/v1/payments/card_lookup',
+            $params,
+            model: 'CardLookupParams',
+            label: 'payments.lookupCard params',
+            queryFields: ['account_id'],
+            emptyBody: true,
+            idempotent: true,
+        );
+        /** @var CardLookup $data */
         $data = $this->http->data($request, $options);
         return $data;
     }

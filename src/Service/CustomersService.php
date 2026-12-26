@@ -128,7 +128,7 @@ final class CustomersService
     }
 
     /**
-     * Partial update of profile, contact, address fields, and metadata.
+     * Partial update of profile, contact and metadata. A field left out keeps its value; `null` clears `name`, `phone` or `country`. Addresses have their own routes under `/v1/customers/{id}/addresses`.
      *
      * `PATCH /v1/customers/{id}`
      *
