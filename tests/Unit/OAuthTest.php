@@ -24,7 +24,7 @@ final class OAuthTest extends TestCase
     private static function token(): array
     {
         return [
-            'object' => 'installation_token',
+            'object' => 'connection_token',
             'access_token' => self::ACCESS_TOKEN,
             'token_type' => 'Bearer',
             'expires_in' => 900,
@@ -112,7 +112,7 @@ final class OAuthTest extends TestCase
     public function testRefusesAnAnswerWithoutTokens(): void
     {
         $this->expectException(ConnectionException::class);
-        self::oauth(new MockHttpClient(MockHttpClient::ok(['object' => 'installation_token'])))->refresh('hsrt_old');
+        self::oauth(new MockHttpClient(MockHttpClient::ok(['object' => 'connection_token'])))->refresh('hsrt_old');
     }
 
     public function testRevoke(): void

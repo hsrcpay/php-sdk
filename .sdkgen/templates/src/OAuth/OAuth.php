@@ -21,14 +21,14 @@ use Hsrcpay\Internal\Request;
  * ```
  *
  * The token endpoints authenticate the client by PKCE, plus the client secret for confidential clients; no API key
- * is sent. Token calls are never retried: a reused code or refresh token revokes the installation.
+ * is sent. Token calls are never retried: a reused code or refresh token revokes the connection.
  *
  * @phpstan-import-type ClientOptions from HttpClient
  *
  * `access_token` is the credential of `HsrcpayClient::withAccessToken` and lives `expires_in` seconds. `refresh_token`
- * works once. `accounts` are the accounts the installation can act on.
+ * works once. `accounts` are the accounts the connection can act on.
  *
- * @phpstan-type InstallationToken array{
+ * @phpstan-type ConnectionToken array{
  *     object: string,
  *     access_token: string,
  *     token_type: string,
@@ -106,7 +106,7 @@ final class OAuth
      * @param string $codeVerifier the verifier of the challenge in the authorize URL
      * @param string $redirectUri  the same redirect URI as in the authorize URL
      *
-     * @return InstallationToken
+     * @return ConnectionToken
      *
      * @throws ApiException
      * @throws ConnectionException
@@ -122,10 +122,10 @@ final class OAuth
 
     /**
      * Trades a refresh token for new tokens (`POST /v1/oauth/token`, grant `refresh_token`). The old refresh token
-     * stops working: store the new one before anything else. Using an old one again revokes the installation, so
+     * stops working: store the new one before anything else. Using an old one again revokes the connection, so
      * never refresh the same token from two processes at once.
      *
-     * @return InstallationToken
+     * @return ConnectionToken
      *
      * @throws ApiException
      * @throws ConnectionException
@@ -136,7 +136,7 @@ final class OAuth
     }
 
     /**
-     * Revokes the installation by one of its tokens (`POST /v1/oauth/revoke`, RFC 7009). Unknown tokens succeed too.
+     * Revokes the connection by one of its tokens (`POST /v1/oauth/revoke`, RFC 7009). Unknown tokens succeed too.
      *
      * @throws ApiException
      * @throws ConnectionException
@@ -160,7 +160,7 @@ final class OAuth
     /**
      * @param array<string, string> $body
      *
-     * @return InstallationToken
+     * @return ConnectionToken
      */
     private function token(array $body): array
     {
@@ -169,7 +169,7 @@ final class OAuth
             throw new ConnectionException('The token endpoint answered without tokens');
         }
 
-        /** @var InstallationToken $token */
+        /** @var ConnectionToken $token */
         return $token;
     }
 

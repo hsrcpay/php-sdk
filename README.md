@@ -197,7 +197,7 @@ $client->payments->list(['account_id' => $accountId]);
 
 - Access tokens live `expires_in` seconds (15 minutes). `$oauth->refresh($refreshToken)` returns new tokens and
   invalidates the old refresh token: store the new one first, and never refresh the same token from two processes at
-  once, because a reused refresh token revokes the installation. Token calls are never retried.
+  once, because a reused refresh token revokes the connection. Token calls are never retried.
 - `$oauth->revoke($refreshToken)` disconnects the site. `Pkce` and `OAuth` hide
   their secrets from `var_dump`; the token array does not.
 - With an access token, pass `account_id` wherever a call takes it; calls on an object id (`capture`, `cancel`, ...)
