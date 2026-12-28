@@ -29,7 +29,7 @@ final class OAuthTest extends TestCase
             'token_type' => 'Bearer',
             'expires_in' => 900,
             'refresh_token' => 'hsrt_new',
-            'installation_id' => 'inst_1',
+            'connection_id' => 'con_1',
             'accounts' => [['account_id' => 'ac_1', 'permissions' => ['payment' => ['create', 'read']]]],
         ];
     }

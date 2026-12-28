@@ -39,7 +39,7 @@ use Hsrcpay\Internal\Request;
  *     token_type: string,
  *     expires_in: int,
  *     refresh_token: string,
- *     installation_id: string,
+ *     connection_id: string,
  *     accounts: list<array{account_id: string, ...}>,
  *     ...
  * }
