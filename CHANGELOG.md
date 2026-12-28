@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/hsrcpay/php-sdk/compare/v3.0.0...v4.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* ConnectionToken and the actor type CONNECTOR ([#15](https://github.com/hsrcpay/php-sdk/issues/15))
+
+### Features
+
+* ConnectionToken and the actor type CONNECTOR ([#15](https://github.com/hsrcpay/php-sdk/issues/15)) ([3ed7afe](https://github.com/hsrcpay/php-sdk/commit/3ed7afe3919806a28d973dc2bcb295cd95bcac10))
+
 ## [3.0.0](https://github.com/hsrcpay/php-sdk/compare/v2.0.0...v3.0.0) (2026-12-26)
 
 
