@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/hsrcpay/php-sdk/compare/v4.0.0...v4.1.0) (2026-12-30)
+
+
+### Features
+
+* unknown outcomes, longer payment timeouts and the current API ([#18](https://github.com/hsrcpay/php-sdk/issues/18)) ([efd4f58](https://github.com/hsrcpay/php-sdk/commit/efd4f588c795ca2144b90f99479e6b64ec574a2a))
+
 ## [4.0.0](https://github.com/hsrcpay/php-sdk/compare/v3.0.0...v4.0.0) (2026-12-28)
 
 
