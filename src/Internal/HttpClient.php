@@ -43,7 +43,7 @@ use Hsrcpay\RequestOptions;
  */
 final class HttpClient
 {
-    public const VERSION = '4.0.0'; // x-release-please-version
+    public const VERSION = '4.1.0'; // x-release-please-version
     public const DEFAULT_BASE_URL = 'https://api.hsrcpay.com';
     public const API_VERSION = '2026-12-19';
     public const DEFAULT_TIMEOUT = 30.0;
