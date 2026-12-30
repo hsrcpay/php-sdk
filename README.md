@@ -129,6 +129,7 @@ foreach ($hsrcpay->customers->list(['limit' => 100]) as $customer) {
 | `Hsrcpay\Exception\ApiException` | The API answered with an error. `status`, `errorCode`, `details`, `body`, `requestId` and `retryAfter` describe it. Subclasses per status: `NotFoundException`, `ConflictException`, `RateLimitException` and more. |
 | `Hsrcpay\Exception\ConnectionException` | No usable reply: network failure or a success body that is not JSON. |
 | `Hsrcpay\Exception\TimeoutException` | Extends `ConnectionException`: the attempt took longer than `timeout`. |
+| `Hsrcpay\Exception\OutcomeUnknownException` | An earlier attempt with the same idempotency key is still running after the last retry. |
 | `Hsrcpay\Exception\WebhookSignatureException` | The webhook signature does not match the payload. |
 
 All of them extend `Hsrcpay\Exception\HsrcpayException`. `ErrorKind::of($e)` maps any of them to a stable category and
@@ -139,6 +140,10 @@ All of them extend `Hsrcpay\Exception\HsrcpayException`. `ErrorKind::of($e)` map
 - `GET`, `PUT` and `DELETE` are retried on 429, 502, 503, 504 and network failures, up to `max_retries` times.
 - A `POST` the API deduplicates carries an `Idempotency-Key`: yours from `RequestOptions`, else a new random one. It is
   retried under the same key. Other writes are sent once.
+- A 409 with `idempotency_key_in_use` means that an earlier attempt is still running, so the call is repeated with the same
+  key. `OutcomeUnknownException`, `TimeoutException` and `ConnectionException` carry the key in `idempotencyKey`. The API
+  may have applied such a call. Repeat it with that key; a new key can charge twice.
+- Without a `timeout` of your own an attempt gets 30 seconds, and `payments->confirm`, `capture` and `refund` get 130.
 - Backoff is `retry_delay * 2^attempt` plus jitter, at most 8 seconds. A `Retry-After` of 8 seconds or less is honored;
   a longer one is not slept through: the call fails at once with `ApiException::$retryAfter` set.
 
